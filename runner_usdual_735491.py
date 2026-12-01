@@ -80,7 +80,10 @@ assert len(PROMPT) == 24148 and sha12(PROMPT) == "3f464b405e7f", "XL framing dri
 
 
 def wave_name():
-    return os.environ.get("WAVE", "").strip() or open(os.path.join(HERE, "wave.txt")).read().strip()
+    w = (os.environ.get("WAVE") or os.environ.get("USDUAL_WAVE") or "").strip()
+    if w:
+        return w
+    return open(os.path.join(HERE, "wave.txt")).read().strip()
 
 
 def wave_target():
