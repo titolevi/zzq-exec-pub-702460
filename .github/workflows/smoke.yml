@@ -1,0 +1,7 @@
+name: smoke
+on: workflow_dispatch
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo SMOKE_OK
