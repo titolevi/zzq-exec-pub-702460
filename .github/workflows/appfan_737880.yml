@@ -1,0 +1,121 @@
+name: appfan_737880
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: SYNC_T0 epoch seconds
+        required: false
+        default: '1796172900'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: appfan
+    env:
+      SYNC_T0: ${{ github.event.inputs.sync_t0 }}
+      APPFAN_KEYS: ${{ secrets.APPFAN_KEYS }}
+      OUT_DIR: out
+      DEADLINE_OFF: '900'
+      CAP: '60'
+      INTENT: '737880'
+      TAG: APPFAN
+      TIER_SPACING: '90'
+      FIRE_BUDGET: '450'
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_appfan_737880.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-2
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-3
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-6
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-7
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-8
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-9
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-10
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-11
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-12
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-13
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-14
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-15
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: wait-16
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan_737880.py WAIT
+      - name: fire
+        if: always()
+        timeout-minutes: 10
+        run: timeout 540 python3 -u runner_appfan_737880.py FIRE
+      - name: sum
+        if: always()
+        timeout-minutes: 6
+        run: timeout 240 python3 -u runner_appfan_737880.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appfan-all
+          path: |
+            out/fires_sts.jsonl
+            out/fires_s1.jsonl
+            out/fires_s2.jsonl
+            out/fires_s3.jsonl
+            out/fires_del.jsonl
+            out/FINAL.json
+            out/plan.json
+            out/roster.json
+            out/markers.json
+            out/fire_done.json
+            out/skip.json
