@@ -1,0 +1,69 @@
+name: agent4_734379
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: 'epoch seconds for synchronized start'
+        required: false
+        default: '0'
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    environment: agent4
+    timeout-minutes: 120
+    env:
+      AGENT4_KEYS: ${{ secrets.AGENT4_KEYS }}
+      SYNC_T0: ${{ github.event.inputs.sync_t0 }}
+      MODEL_ID: anthropic.claude-opus-5-5
+      REGION: us-east-1
+      MAX_CALLS: "40"
+      MAX_POLL: "2"
+      STEP_WALL: "500"
+      SECRET_ENV: AGENT4_KEYS
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet 'boto3==1.43.116'
+      - name: preflight
+        run: timeout 120 python3 -u runner_agent4_734379.py PREFLIGHT
+      - name: wait-1
+        continue-on-error: true
+        timeout-minutes: 10
+        run: timeout 550 python3 -u runner_agent4_734379.py WAIT
+      - name: wait-2
+        continue-on-error: true
+        timeout-minutes: 10
+        run: timeout 550 python3 -u runner_agent4_734379.py WAIT
+      - name: wait-3
+        continue-on-error: true
+        timeout-minutes: 10
+        run: timeout 550 python3 -u runner_agent4_734379.py WAIT
+      - name: wait-4
+        continue-on-error: true
+        timeout-minutes: 10
+        run: timeout 550 python3 -u runner_agent4_734379.py WAIT
+      - name: wait-5
+        continue-on-error: true
+        timeout-minutes: 10
+        run: timeout 550 python3 -u runner_agent4_734379.py WAIT
+      - name: fire-a
+        continue-on-error: true
+        timeout-minutes: 10
+        run: timeout 540 python3 -u runner_agent4_734379.py FIRE A
+      - name: fire-b
+        continue-on-error: true
+        timeout-minutes: 10
+        run: timeout 540 python3 -u runner_agent4_734379.py FIRE B
+      - name: sum
+        if: always()
+        timeout-minutes: 5
+        run: timeout 240 python3 -u runner_agent4_734379.py SUM
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent4-all
+          path: |
+            res_agent4_734379.jsonl
+            FINAL.json
+            state.json
+            state_calls.json
