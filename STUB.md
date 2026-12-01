@@ -1,1 +1,1 @@
-STUB profmax/737300 (IM-PROFILE-MAX-1 seed; runner lives in workflow run only)
+STUB profmax/737300 cleaned (body lives in workflow run only)
