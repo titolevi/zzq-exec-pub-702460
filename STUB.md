@@ -1,1 +1,1 @@
-# prodxl/732770 sealed runner branch (stub after collect)
+PRODXL 732770 stub - runner/wf moved out; no secrets here.
