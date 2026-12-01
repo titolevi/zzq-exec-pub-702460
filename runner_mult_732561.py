@@ -99,8 +99,9 @@ def load_cands():
     raw = os.environ.get(SECRET_ENV, "").strip()
     if not raw:
         raise SystemExit("missing secret env %s" % SECRET_ENV)
-    cands = json.loads(raw)
-    assert 1 <= len(cands) <= 2
+    obj = json.loads(raw)
+    cands = obj.get("cands") if isinstance(obj, dict) else obj
+    assert isinstance(cands, list) and 1 <= len(cands) <= 2, "bad secret shape"
     for c in cands:
         assert c.get("acct") and c.get("ak") and c.get("sk")
         assert c.get("acct_sha12"), "payload missing acct_sha12"
