@@ -1,0 +1,129 @@
+name: alias_735779
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: SYNC_T0 epoch seconds
+        required: false
+        default: '1796157000'
+permissions:
+  contents: read
+jobs:
+  alias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 420
+    environment: alias
+    env:
+      SYNC_T0: ${{ github.event.inputs.sync_t0 }}
+      T0_EPOCH: ${{ github.event.inputs.sync_t0 }}
+      ALIAS_KEYS: ${{ secrets.ALIAS_KEYS }}
+      OUT_DIR: out
+      FIRES_CAP: '380'
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_alias_735779.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-2
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-3
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-6
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-7
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-8
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-9
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-10
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-11
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-12
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-13
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: wait-14
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_alias_735779.py WAIT
+      - name: sts
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: timeout 240 python3 -u runner_alias_735779.py STS
+      - name: p1
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 18
+        run: timeout 900 python3 -u runner_alias_735779.py P1
+      - name: p2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 20
+        run: timeout 1000 python3 -u runner_alias_735779.py P2
+      - name: p3
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        run: timeout 700 python3 -u runner_alias_735779.py P3
+      - name: p4
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 16
+        run: timeout 800 python3 -u runner_alias_735779.py P4
+      - name: sum
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 8
+        run: timeout 360 python3 -u runner_alias_735779.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alias-all
+          path: |
+            out/fires_alias.jsonl
+            out/fires_sts.jsonl
+            out/fires_ctl.jsonl
+            out/FINAL.json
+            out/per_acct.json
+            out/plan.json
+            out/p1.json
+            out/p2.json
+            out/p3.json
+            out/p4.json
