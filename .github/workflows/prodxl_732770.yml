@@ -1,0 +1,97 @@
+name: prodxl_732770
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: UTC sync time
+        required: false
+        default: "2026-12-01T13:30:00Z"
+env:
+  SYNC_T0: ${{ github.event.inputs.sync_t0 || '2026-12-01T13:30:00Z' }}
+  MODEL: anthropic.claude-opus-5-5
+  REGION: us-east-1
+  STEP_WALL: "500"
+  Q1_LANES: "8"
+  RAMP_LANES: "2"
+  Q1_STAGGER_MIN: "1.0"
+  Q1_STAGGER_MAX: "1.2"
+  ROUND_GAP: "0.7"
+  COOLDOWN: "10"
+  DROP_AFTER: "2"
+  OP_FIRE_CAP: "700"
+  STS_CAP: "10"
+  XL_KEYS: ${{ secrets.XL_KEYS }}
+jobs:
+  prodxl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    environment: prodxl
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: pip install --quiet boto3 >/dev/null 2>&1
+      - name: preflight
+        timeout-minutes: 5
+        run: python3 runner_prodxl_732770.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-2
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-3
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-4
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-5
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-6
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-7
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-8
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-9
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-10
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+
+      - name: wait-11
+        timeout-minutes: 10
+        run: python3 runner_prodxl_732770.py WAIT
+      - name: fire1
+        timeout-minutes: 9
+        run: python3 runner_prodxl_732770.py FIRE1
+      - name: fire2
+        timeout-minutes: 9
+        run: python3 runner_prodxl_732770.py FIRE2
+      - name: sum
+        timeout-minutes: 5
+        run: python3 runner_prodxl_732770.py SUM
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prodxl-all
+          path: |
+            state.json
+            fires_op.jsonl
+            fires_sts.jsonl
+            FINAL.json
+          if-no-files-found: warn
