@@ -289,7 +289,12 @@ def main():
     w = wave_name()
     target = wave_target()
     od = outdir()
-    c = cands()
+    try:
+        c = cands()
+    except Exception:
+        c = None
+    if step in ("PREFLIGHT", "STS", "FIRE", "FABLE", "SUM") and not c:
+        c = cands()
 
     if step == "PREFLIGHT":
         assert len(c) == 59, "n=%d" % len(c)
