@@ -1,1 +1,3 @@
-STUB.md: oppop4/744267 deploy stub (intent 744267)
+# STUB
+
+OPPOP4-COLLECT cleaned 2026-12-02. No credentials, no code.
