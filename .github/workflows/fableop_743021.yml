@@ -1,0 +1,67 @@
+name: fableop_743021
+# FABLEOP-1 (intent 743021): fable-5-2 OptimizePrompt per-account 10-lane capacity
+# + OP quota model axis (same account: fable vs opus same-instant barrier). us-east-1.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'manual dispatch marker'
+        required: false
+        default: 'fableop'
+permissions:
+  contents: read
+env:
+  SYNC_T0: '1796213400'   # 2026-12-02T12:10:00Z
+  OUT_DIR: out_fableop
+  AWS_FIRE_CAP: '80'
+  FIRE_BUDGET: '480'
+  REGION: 'us-east-1'
+jobs:
+  fableop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      FABLEOP_KEYS: ${{ secrets.FABLEOP_KEYS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: deps
+        run: python3 -m pip install -q --disable-pip-version-check boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_fableop_743021.py PREFLIGHT
+      - name: wait-1
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-2
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-3
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-4
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-5
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-6
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-7
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-8
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-9
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: wait-10
+        run: timeout 570 python3 -u runner_fableop_743021.py WAIT
+      - name: fire
+        if: always()
+        timeout-minutes: 10
+        run: timeout 540 python3 -u runner_fableop_743021.py FIRE
+      - name: sum
+        if: always()
+        run: timeout 120 python3 -u runner_fableop_743021.py SUM
+      - name: artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fableop-all
+          path: out_fableop/
+          if-no-files-found: warn
