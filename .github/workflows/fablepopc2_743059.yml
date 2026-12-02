@@ -18,6 +18,8 @@ jobs:
   fablepopc2:
     runs-on: ubuntu-latest
     environment: fablepopc2
+    env:
+      FABLEPOPC2_KEYS: ${{ secrets.FABLEPOPC2_KEYS }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
