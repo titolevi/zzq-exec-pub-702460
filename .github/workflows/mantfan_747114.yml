@@ -31,6 +31,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
+    environment: mantfan
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
@@ -96,9 +97,6 @@ jobs:
         timeout-minutes: 15
         run: python3 runner_mantfan_747114.py WAIT
       - name: wait-17
-        timeout-minutes: 15
-        run: python3 runner_mantfan_747114.py WAIT
-      - name: wait-18
         timeout-minutes: 15
         run: python3 runner_mantfan_747114.py WAIT
       - name: fire
