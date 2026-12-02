@@ -1,0 +1,92 @@
+name: inlinebatch_740010
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: run tag
+        required: false
+        default: INLINEBATCH-740010
+concurrency:
+  group: inlinebatch-740010
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  inlinebatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: inlinebatch
+    env:
+      ARTEX_UA: ${{ secrets.ARTEX_UA }}
+      INLINEBATCH_KEYS: ${{ secrets.INLINEBATCH_KEYS }}
+      TAG: INLINEBATCH
+      INTENT: "740010"
+      SYNC_T0: "2026-12-02T05:20:00Z"
+      CAP: "28"
+      FIRE_BUDGET: "300"
+      REGION: us-east-1
+    steps:
+      - uses: actions/checkout@v5
+      - name: install
+        run: python3 -m pip install --quiet --disable-pip-version-check boto3==1.43.116
+      - name: preflight
+        run: python3 runner_inlinebatch_740010.py PREFLIGHT
+      - name: wait-1
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-2
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-3
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-4
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-5
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-6
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-7
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-8
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-9
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-10
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-11
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-12
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-13
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-14
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: wait-15
+        continue-on-error: true
+        run: python3 runner_inlinebatch_740010.py WAIT
+      - name: fire
+        if: always()
+        run: python3 runner_inlinebatch_740010.py FIRE
+      - name: sum
+        if: always()
+        run: python3 runner_inlinebatch_740010.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: inlinebatch-all
+          path: out
+          if-no-files-found: warn
+          retention-days: 2
