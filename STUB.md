@@ -1,0 +1,1 @@
+STUB mantlecap2/746080 (MANTLECAP2-1 regression-fixed re-fire: S1 replaced with proven i744100 _inline_sigv4_token 460B ABSK path; S3 ladder 5/10/20/40, S4 4-region fanout, S5 mantle-vs-OP barrier, S6 fable-5; runner in branch)
