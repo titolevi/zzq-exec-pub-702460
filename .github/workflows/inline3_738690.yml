@@ -1,0 +1,73 @@
+name: inline3_738690
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: SYNC_T0 epoch seconds
+        required: false
+        default: '1796173500'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment: inline3
+    env:
+      SYNC_T0: ${{ github.event.inputs.sync_t0 }}
+      INLINE3_KEYS: ${{ secrets.INLINE3_KEYS }}
+      OUT_DIR: out
+      FIRE_BUDGET: '540'
+      AWS_FIRE_CAP: '35'
+      INTENT: '738690'
+      TAG: INLINE3
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_inline3_738690.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_inline3_738690.py WAIT
+      - name: wait-2
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_inline3_738690.py WAIT
+      - name: wait-3
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_inline3_738690.py WAIT
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_inline3_738690.py WAIT
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_inline3_738690.py WAIT
+      - name: fire
+        if: always()
+        timeout-minutes: 12
+        run: timeout 560 python3 -u runner_inline3_738690.py FIRE
+      - name: sum
+        if: always()
+        timeout-minutes: 4
+        run: timeout 200 python3 -u runner_inline3_738690.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inline3-all
+          path: |
+            out/fires_sts.jsonl
+            out/fires_s1.jsonl
+            out/fires_s2.jsonl
+            out/fires_ctl.jsonl
+            out/fires_s4.jsonl
+            out/FINAL.json
+            out/plan.json
+            out/roster.json
+            out/markers.json
