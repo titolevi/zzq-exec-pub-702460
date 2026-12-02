@@ -1,0 +1,1 @@
+STUB agentrt3/744554 (AGENTRT3-1: flow prompt-node modelId -> us. inference profile ARN, InvokeFlow retest + 10v10 barrier vs InvokeModel, legacy flow 5TUJ7YMD7B reuse + corrected-param cleanup; runner in branch)
