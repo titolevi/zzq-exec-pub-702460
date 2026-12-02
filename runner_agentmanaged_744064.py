@@ -442,8 +442,12 @@ def phase_fire():
     print("FIRE_START", now())
     if os.path.exists(os.path.join(WORK, "FIRE_STOP")):
         print("FIRE_SKIP stop_flag"); return 0
-    if T0 and time.time() < T0 - 30:
-        print("FIRE_SKIP early", int(T0 - time.time())); return 0
+    rem = (T0 - time.time()) if T0 else 0
+    if rem > 240:
+        print("FIRE_SKIP early", int(rem)); return 0
+    if rem > 0:
+        print("FIRE_SLEEP", int(rem), flush=True)
+        time.sleep(min(rem, 240))
     os.makedirs(OUT, exist_ok=True)
     FIRE_DEADLINE = time.time() + FIRE_BUDGET
     a = load_sealed_ok()
