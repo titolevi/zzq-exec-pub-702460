@@ -1,0 +1,207 @@
+name: opxregion_741416
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: SYNC_T0 epoch seconds
+        required: false
+        default: '1796215200'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: opxregion
+    env:
+      SYNC_T0: ${{ github.event.inputs.sync_t0 }}
+      OPXREGION_KEYS: ${{ secrets.OPXREGION_KEYS }}
+      OUT_DIR: out
+      DEADLINE_OFF: '900'
+      CAP: '90'
+      INTENT: '741416'
+      TAG: OPXREGION
+      TIER_SPACING: '40'
+      FIRE_BUDGET: '480'
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_opxregion_741416.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-2
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-3
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-4
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-5
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-6
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-7
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-8
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-9
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-10
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-11
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-12
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-13
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-14
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-15
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-16
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-17
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-18
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-19
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-20
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-21
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-22
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-23
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-24
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-25
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-26
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-27
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-28
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-29
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-30
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-31
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-32
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-33
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-34
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-35
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-36
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-37
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: wait-38
+        timeout-minutes: 11
+        continue-on-error: true
+        run: timeout 600 python3 -u runner_opxregion_741416.py WAIT
+      - name: fire
+        if: always()
+        timeout-minutes: 10
+        run: timeout 540 python3 -u runner_opxregion_741416.py FIRE
+      - name: sum
+        if: always()
+        timeout-minutes: 6
+        run: timeout 240 python3 -u runner_opxregion_741416.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opxregion-all
+          path: |
+            out/fires_sts.jsonl
+            out/fires_op.jsonl
+            out/fires_cap.jsonl
+            out/FINAL.json
+            out/plan.json
+            out/roster.json
+            out/markers.json
+            out/fire_done.json
+            out/skip.json
