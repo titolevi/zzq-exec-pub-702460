@@ -1,44 +1,36 @@
-name: mantleopbar-746982
+name: mantleopbar_746982
 on:
   workflow_dispatch:
-    inputs:
-      sync_t0:
-        description: "T0 ISO8601"
-        required: true
-        default: "2026-12-03T00:30:00Z"
-      t0_epoch:
-        description: "T0 epoch"
-        required: true
-        default: "1796257800"
 permissions:
   contents: read
 concurrency:
   group: mantleopbar-746982
   cancel-in-progress: false
-env:
-  TAG: MANTLEOPBAR
-  INTENT: "746982"
-  REGION: us-east-1
-  SYNC_T0: ${{ inputs.sync_t0 }}
-  T0_EPOCH: ${{ inputs.t0_epoch }}
-  CAP: "500"
-  DEADLINE_OFF: "480"
-  WAIT_SLEEP: "540"
-  FIRE_BUDGET: "560"
-  OP_LANES_A: "20"
-  OP_LANES_A2: "30"
-  MANTLE_LANES_B: "20"
-  MANTLE_LANES_C: "20"
-  PHASE_SECS: "90"
-  ROUNDS: "4"
-  MAXTOK: "64"
-  MANTLE_MAXTOK: "16"
-  OUT_DIR: out
-  MANTLEOPBAR_KEYS: ${{ secrets.MANTLEOPBAR_KEYS }}
 jobs:
-  run:
+  mantleopbar:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    environment: mantleopbar
+    env:
+      TAG: MANTLEOPBAR
+      INTENT: "746982"
+      REGION: us-east-1
+      SYNC_T0: "2026-12-03T00:30:00Z"
+      T0_EPOCH: "1796257800"
+      CAP: "500"
+      DEADLINE_OFF: "480"
+      WAIT_SLEEP: "540"
+      FIRE_BUDGET: "560"
+      OP_LANES_A: "20"
+      OP_LANES_A2: "30"
+      MANTLE_LANES_B: "20"
+      MANTLE_LANES_C: "20"
+      PHASE_SECS: "90"
+      ROUNDS: "4"
+      MAXTOK: "64"
+      MANTLE_MAXTOK: "16"
+      OUT_DIR: out
+      MANTLEOPBAR_KEYS: ${{ secrets.MANTLEOPBAR_KEYS }}
     steps:
       - uses: actions/checkout@v4
         with:
