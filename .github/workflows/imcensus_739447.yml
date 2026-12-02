@@ -1,0 +1,61 @@
+name: imcensus_739447
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: note
+        required: false
+        default: imcensus
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: imcensus
+    env:
+      SYNC_T0: "1796180400"
+      IMCENSUS_KEYS: ${{ secrets.IMCENSUS_KEYS }}
+      OUT_DIR: out
+      DEADLINE_OFF: "900"
+      CAP: "25"
+      INTENT: "739447"
+      TAG: "IMCENSUS"
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_imcensus_739447.py PREFLIGHT
+      - name: wait-1
+        run: timeout 570 python3 -u runner_imcensus_739447.py WAIT
+        continue-on-error: true
+      - name: wait-2
+        run: timeout 570 python3 -u runner_imcensus_739447.py WAIT
+        continue-on-error: true
+      - name: wait-3
+        run: timeout 570 python3 -u runner_imcensus_739447.py WAIT
+        continue-on-error: true
+      - name: wait-4
+        run: timeout 570 python3 -u runner_imcensus_739447.py WAIT
+        continue-on-error: true
+      - name: wait-5
+        run: timeout 570 python3 -u runner_imcensus_739447.py WAIT
+        continue-on-error: true
+      - name: wait-6
+        run: timeout 570 python3 -u runner_imcensus_739447.py WAIT
+        continue-on-error: true
+      - name: wait-7
+        run: timeout 570 python3 -u runner_imcensus_739447.py WAIT
+        continue-on-error: true
+      - name: fire
+        run: timeout 280 python3 -u runner_imcensus_739447.py FIRE
+        continue-on-error: true
+      - name: sum
+        run: timeout 180 python3 -u runner_imcensus_739447.py SUM
+        continue-on-error: true
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: imcensus-all
+          path: out/
+          if-no-files-found: warn
