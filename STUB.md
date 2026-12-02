@@ -1,0 +1,1 @@
+STUB mantleret/746423 (MANTLERET-1: retention unlock x mantle account entitce -- inline-sigv4 12h ABSK -> /v1/models -> baseline opus 403 -> PutAccountDataRetention(aws_review) -> post opus-5-5 + anthropic.claude-fable-5 -> restore inherit; runner in branch)
