@@ -11,6 +11,7 @@ permissions:
 jobs:
   region8:
     runs-on: ubuntu-latest
+    environment: region8
     timeout-minutes: 360
     env:
       SYNC_T0: ${{ github.event.inputs.sync_t0 || '1796227200' }}
