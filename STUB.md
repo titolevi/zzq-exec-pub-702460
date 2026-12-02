@@ -1,1 +1,3 @@
-STUB.md: opfleet4/744328 deploy stub (intent 744328)
+# STUB
+
+OPFLEET4-COLLECT cleaned 2026-12-02. No credentials, no code.
