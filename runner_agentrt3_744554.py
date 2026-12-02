@@ -1229,7 +1229,7 @@ def phase_sum():
 
 
 def main():
-    phase = sys.argv[1] if len(sys.argv) > 1 else "preflight"
+    phase = (sys.argv[1].lower() if len(sys.argv) > 1 else "preflight")
     try:
         if phase == "preflight":
             return phase_preflight()
