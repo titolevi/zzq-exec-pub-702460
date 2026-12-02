@@ -1,0 +1,61 @@
+name: imrt_740370
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: note
+        required: false
+        default: imrt
+permissions:
+  contents: read
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: imrt
+    env:
+      SYNC_T0: "1796186700"
+      IMRT_KEYS: ${{ secrets.IMRT_KEYS }}
+      OUT_DIR: out
+      DEADLINE_OFF: "900"
+      CAP: "30"
+      INTENT: "740370"
+      TAG: "IMRT"
+      FIRE_BUDGET: "300"
+      MARGIN: "60"
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_imrt_740370.py PREFLIGHT
+      - name: shape-selfcheck
+        run: |
+          grep -q 'aws_access_key_id=cred\["ak"\]' runner_imrt_740370.py
+          ! grep -q 'boto3.Session(' runner_imrt_740370.py
+          python3 -c 'import ast,sys; ast.parse(open("runner_imrt_740370.py").read())'
+      - name: wait-1
+        run: timeout 570 python3 -u runner_imrt_740370.py WAIT
+        continue-on-error: true
+      - name: wait-2
+        run: timeout 570 python3 -u runner_imrt_740370.py WAIT
+        continue-on-error: true
+      - name: wait-3
+        run: timeout 570 python3 -u runner_imrt_740370.py WAIT
+        continue-on-error: true
+      - name: wait-4
+        run: timeout 570 python3 -u runner_imrt_740370.py WAIT
+        continue-on-error: true
+      - name: fire
+        run: timeout 380 python3 -u runner_imrt_740370.py FIRE
+        continue-on-error: true
+      - name: sum
+        run: timeout 180 python3 -u runner_imrt_740370.py SUM
+        continue-on-error: true
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: imrt-all
+          path: out/
+          if-no-files-found: warn
