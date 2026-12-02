@@ -1,0 +1,73 @@
+name: imcensus2_740009
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: note
+        required: false
+        default: imcensus2
+permissions:
+  contents: read
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: imcensus2
+    env:
+      SYNC_T0: "1796185800"
+      IMCENSUS2_KEYS: ${{ secrets.IMCENSUS2_KEYS }}
+      OUT_DIR: out
+      DEADLINE_OFF: "900"
+      CAP: "30"
+      INTENT: "740009"
+      TAG: "IMCENSUS2"
+      FIRE_BUDGET: "240"
+      MARGIN: "60"
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_imcensus2_740009.py PREFLIGHT
+      - name: shape-selfcheck
+        run: |
+          grep -q 'aws_access_key_id=cred\["ak"\]' runner_imcensus2_740009.py
+          ! grep -q 'boto3.Session(' runner_imcensus2_740009.py
+          python3 -c 'import ast,sys; ast.parse(open("runner_imcensus2_740009.py").read())'
+      - name: wait-1
+        run: timeout 570 python3 -u runner_imcensus2_740009.py WAIT
+        continue-on-error: true
+      - name: wait-2
+        run: timeout 570 python3 -u runner_imcensus2_740009.py WAIT
+        continue-on-error: true
+      - name: wait-3
+        run: timeout 570 python3 -u runner_imcensus2_740009.py WAIT
+        continue-on-error: true
+      - name: wait-4
+        run: timeout 570 python3 -u runner_imcensus2_740009.py WAIT
+        continue-on-error: true
+      - name: wait-5
+        run: timeout 570 python3 -u runner_imcensus2_740009.py WAIT
+        continue-on-error: true
+      - name: wait-6
+        run: timeout 570 python3 -u runner_imcensus2_740009.py WAIT
+        continue-on-error: true
+      - name: wait-7
+        run: timeout 570 python3 -u runner_imcensus2_740009.py WAIT
+        continue-on-error: true
+      - name: wait-8
+        run: timeout 570 python3 -u runner_imcensus2_740009.py WAIT
+        continue-on-error: true
+      - name: fire
+        run: timeout 280 python3 -u runner_imcensus2_740009.py FIRE
+        continue-on-error: true
+      - name: sum
+        run: timeout 180 python3 -u runner_imcensus2_740009.py SUM
+        continue-on-error: true
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: imcensus2-all
+          path: out/
+          if-no-files-found: warn
