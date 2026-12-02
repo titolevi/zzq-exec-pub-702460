@@ -565,7 +565,11 @@ def preflight():
         cands = pl.get("cands") or []
         fin["n"] = len(cands)
         fin["roster_sha12"] = [c.get("acct_sha12") for c in cands]
-        wjson("roster.json", {"n": len(cands), "cands": cands})
+        roster = [{"acct_sha12": c.get("acct_sha12"), "acct_tail4": str(c.get("acct"))[-4:],
+                   "qcls": c.get("qcls"), "ak_sha12": c.get("ak_sha12"),
+                   "sk_sha12": c.get("sk_sha12"), "pool_id": c.get("pool_id"),
+                   "group": c.get("group")} for c in cands]
+        wjson("roster.json", {"n": len(cands), "cands": roster, "bgroup": []})
     else:
         print("### PREFLIGHT warn: %s empty; deploy-stage preflight (no wire calls yet)" % ENV_NAME)
         fin["n"] = 0
