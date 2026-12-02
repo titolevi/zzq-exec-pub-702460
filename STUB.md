@@ -1,1 +1,1 @@
-STUB absk19f/746186 (ABSK19F-1: mantle per-account fable-5 entitle x 32-account population -- inline-sigv4 12h ABSK -> /v1/models -> /anthropic/v1/messages fable-first, no opus gate; runner in branch)
+STUB absk19f/746186 cleaned (intent 746716)
