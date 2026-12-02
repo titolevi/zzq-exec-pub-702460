@@ -1,0 +1,292 @@
+name: quadregion_740316
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: SYNC_T0 epoch seconds
+        required: false
+        default: '1796212800'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    environment: quadregion
+    env:
+      QUADREGION_KEYS: ${{ secrets.QUADREGION_KEYS }}
+      INTENT: '740316'
+      TAG: QUADREGION
+      SYNC_T0: ${{ github.event.inputs.sync_t0 }}
+      OUT_DIR: out
+      WAIT_TO_OFFSET: '7200'
+    steps:
+      - uses: actions/checkout@v4
+      - name: preflight
+        run: timeout 120 python3 -u runner_quadregion_740316.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-2
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-3
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-6
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-7
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-8
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-9
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-10
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-11
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-12
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-13
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-14
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-15
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-16
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-17
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-18
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-19
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-20
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-21
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-22
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-23
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-24
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-25
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-26
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-27
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-28
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-29
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-30
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-31
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-32
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-33
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-34
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-35
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-36
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-37
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-38
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-39
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-40
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-41
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+  stage2:
+    needs: stage1
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: quadregion
+    env:
+      WAIT_TO_OFFSET: '60'
+      SYNC_T0: ${{ github.event.inputs.sync_t0 }}
+      QUADREGION_KEYS: ${{ secrets.QUADREGION_KEYS }}
+      OUT_DIR: out
+      DEADLINE_OFF: '540'
+      CAP: '175'
+      INTENT: '740316'
+      TAG: QUADREGION
+      ACCT_EXPECT: '227859502605'
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        run: timeout 120 python3 -u runner_quadregion_740316.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-2
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-3
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-6
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-7
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-8
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-9
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-10
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-11
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-12
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-13
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-14
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-15
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: wait-16
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_quadregion_740316.py WAIT
+      - name: fire
+        if: always()
+        timeout-minutes: 10
+        run: timeout 540 python3 -u runner_quadregion_740316.py FIRE
+      - name: sum
+        if: always()
+        timeout-minutes: 5
+        run: timeout 240 python3 -u runner_quadregion_740316.py SUM || true
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quadregion-all
+          if-no-files-found: warn
+          path: out
