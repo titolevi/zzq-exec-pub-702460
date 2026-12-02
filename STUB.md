@@ -1,1 +1,1 @@
-STUB retfan/745868 (RETFAN 8-region retention fanout; runner lives in workflow run only)
+STUB retfan/745868 cleaned (intent 745824)
