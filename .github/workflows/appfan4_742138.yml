@@ -40,9 +40,81 @@ jobs:
         timeout-minutes: 10
         continue-on-error: true
         run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-6
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-7
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-8
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-9
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-10
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-11
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-12
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-13
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-14
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-15
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-16
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-17
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-18
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-19
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-20
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
+      - name: wait-21
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_appfan4_742138.py WAIT
       - name: fire
         if: always()
-        timeout-minutes: 10
+        timeout-minutes: 35
         run: timeout 540 python3 -u runner_appfan4_742138.py FIRE
       - name: sum
         if: always()
