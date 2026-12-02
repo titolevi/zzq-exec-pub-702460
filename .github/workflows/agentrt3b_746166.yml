@@ -1,0 +1,129 @@
+name: agentrt3b_746166
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: SYNC_T0 epoch seconds
+        required: false
+        default: '1796250000'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: agentrt3b
+    env:
+      SYNC_T0: ${{ github.event.inputs.sync_t0 }}
+      T0_EPOCH: ${{ github.event.inputs.sync_t0 }}
+      FIRE_BUDGET: '480'
+      WAIT_SLEEP: '540'
+      AGENTRT3B_KEYS: ${{ secrets.AGENTRT3B_KEYS }}
+      OUT_DIR: out
+      DEADLINE_OFF: '900'
+      CAP: '80'
+      INTENT: '746166'
+      TAG: AGENTRT3B
+      REGION: us-east-1
+      MODEL_ID: anthropic.claude-opus-5-5
+      FABLE_MODEL_ID: anthropic.claude-fable-5-2
+      IM_MODEL_FALLBACK: us.anthropic.claude-opus-5-5
+      NLANE: '10'
+      NCHAIN: '12'
+      NODE_MAXTOKENS: '64000'
+      EXPECTED_ACCT: '227859502605'
+      EXEC_ROLE_NAME: batchjob-7784b4da8237-474e36
+      POLICY_NAME: agentrt3-invoke
+      LEGACY_FLOW_ID: '5TUJ7YMD7B'
+      LEGACY_ALIAS_ID: 'ELF16QOY07'
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: python3 -m pip install --quiet -U boto3 botocore && python3 -c "import botocore,boto3;print('SDK',boto3.__version__,botocore.__version__)"
+      - name: preflight
+        timeout-minutes: 5
+        run: timeout 120 python3 -u runner_agentrt3b_746166.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-2
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-3
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-6
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-7
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-8
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-9
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-10
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-11
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-12
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-13
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-14
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-15
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-16
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: wait-17
+        timeout-minutes: 10
+        continue-on-error: true
+        run: timeout 570 python3 -u runner_agentrt3b_746166.py WAIT
+      - name: fire
+        if: always()
+        timeout-minutes: 10
+        run: timeout 540 python3 -u runner_agentrt3b_746166.py FIRE
+      - name: sum
+        if: always()
+        timeout-minutes: 6
+        run: timeout 300 python3 -u runner_agentrt3b_746166.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentrt3b-all
+          if-no-files-found: ignore
+          path: out/
