@@ -17,6 +17,7 @@ Logs carry acct_sha12 only, never plaintext.
 import hashlib
 import json
 import os
+import sys
 import threading
 import time
 
