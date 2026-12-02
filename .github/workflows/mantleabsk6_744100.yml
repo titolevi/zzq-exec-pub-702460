@@ -1,0 +1,364 @@
+name: mantleabsk6_744100
+"on":
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: "epoch"
+        required: false
+        default: "1796234400"
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: mantleabsk6
+    env:
+      SYNC_T0: ${{ inputs.sync_t0 }}
+      TAG: MANTLEABSK6
+      INTENT: "744100"
+      CAP: "30"
+      MANTLE_CAP: "30"
+      DEADLINE_OFF: "900"
+      WAIT_CHUNK: "540"
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        timeout-minutes: 6
+        run: python3 -m pip install --quiet boto3 aws-bedrock-token-generator
+      - name: preflight
+        timeout-minutes: 6
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 300 python3 -u runner_mantleabsk6_744100.py PREFLIGHT
+
+      - name: wait-1
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-2
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-3
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-6
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-7
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-8
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-9
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-10
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-11
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-12
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-13
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-14
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-15
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-16
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-17
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-18
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-19
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-20
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-21
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-22
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-23
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-24
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-25
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-26
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-27
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+
+      - name: wait-28
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk6_744100.py WAIT
+
+      - name: fire
+        if: always()
+        timeout-minutes: 10
+        env:
+          MANTLEABSK6_KEYS: ${{ secrets.MANTLEABSK6_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          timeout 540 python3 -u runner_mantleabsk6_744100.py FIRE
+      - name: sum
+        if: always()
+        timeout-minutes: 6
+        run: |
+          export OUT_DIR="$PWD/out"
+          timeout 300 python3 -u runner_mantleabsk6_744100.py SUM
+      - name: artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mantleabsk6-all
+          path: out
