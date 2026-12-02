@@ -1,1 +1,3 @@
-STUB.md: opresid/744529 deploy stub (intent 744529)
+# STUB
+
+OPRESID-COLLECT cleaned 2026-12-02. No credentials, no code.
