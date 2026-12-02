@@ -1,1 +1,3 @@
-STUB.md: opfleet3/744101 deploy stub (intent 744101)
+# OPFLEET3 STUB
+
+Retired 2026-12-02 after OPFLEET3-COLLECT (intent 745429). No content. Reusable slot.
