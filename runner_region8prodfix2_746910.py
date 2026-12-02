@@ -148,7 +148,7 @@ def read_roster():
         payload = json.loads(raw) if raw.strip() else {}
     except Exception:
         raise RuntimeError("ROSTER_BAD_JSON")
-    cands = payload.get("candidates") or []
+    cands = payload.get("candidates") or payload.get("cands") or []
     out = []
     for c in cands:
         acct = str(c.get("acct") or "")
