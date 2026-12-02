@@ -1,0 +1,177 @@
+name: mantleabsk4_742334
+"on":
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: "epoch"
+        required: false
+        default: "1796205600"
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: mantleabsk4
+    env:
+      SYNC_T0: ${{ inputs.sync_t0 }}
+      TAG: MANTLEABSK4
+      INTENT: "742334"
+      CAP: "30"
+      MANTLE_CAP: "16"
+      DEADLINE_OFF: "900"
+      WAIT_CHUNK: "540"
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        timeout-minutes: 6
+        run: python3 -m pip install --quiet boto3 aws-bedrock-token-generator
+      - name: preflight
+        timeout-minutes: 6
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 300 python3 -u runner_mantleabsk4_742334.py PREFLIGHT
+
+      - name: wait-1
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-2
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-3
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-4
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-5
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-6
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-7
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-8
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-9
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-10
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+
+      - name: wait-11
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          mkdir -p out
+          timeout 580 python3 -u runner_mantleabsk4_742334.py WAIT
+
+      - name: fire
+        if: always()
+        timeout-minutes: 10
+        env:
+          MANTLEABSK4_KEYS: ${{ secrets.MANTLEABSK4_KEYS }}
+        run: |
+          export OUT_DIR="$PWD/out"
+          timeout 540 python3 -u runner_mantleabsk4_742334.py FIRE
+      - name: sum
+        if: always()
+        timeout-minutes: 6
+        run: |
+          export OUT_DIR="$PWD/out"
+          timeout 300 python3 -u runner_mantleabsk4_742334.py SUM
+      - name: artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mantleabsk4-all
+          path: out
