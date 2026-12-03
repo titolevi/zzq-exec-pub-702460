@@ -1,0 +1,252 @@
+name: quarprod_750165
+# QUARPROD-2 (intent 750165): quarantine-population production-grade OptimizePrompt PoC.
+# Population = 7 quarantine accounts from QUARGAP2(i746827) + QUAROPREGION(i747476):
+#   079049956654 V3, 407445494438 V2, 528040164726 V3, 767397811651 V3,
+#   791299146659 V2, 908142069343 V2, 829321529149 V3 (CONTROL: OP no-policy 403).
+# Matrix = 7 accts x 6 allowlist regions (us-east-1/us-west-2/ca-central-1/
+# eu-west-1/eu-west-2/eu-central-1) x 2 models (opus-5-5 / fable-5-2) = 84 buckets.
+# S0 STS -> S0G bait gate -> S1 full matrix barrier census (waves <=32 threads,
+# no two fires of same (acct,region) in one wave) -> S2 closed-loop sustained
+# <=240s (full rounds, 429 single retry jitter 200-400ms) -> S3 unverified-bucket
+# reprobe. CAP 400 / WALL 300 / FIRE_HARD 900.
+# T0 default 1796305200 = 2026-12-03T13:40:00Z (PRINCBUCKET 13:00Z + 40min).
+on:
+  workflow_dispatch:
+    inputs:
+      t0_epoch:
+        description: 'sync t0 epoch seconds'
+        required: false
+        default: '1796305200'
+permissions:
+  contents: read
+concurrency:
+  group: quarprod-750165
+  cancel-in-progress: false
+jobs:
+  quarprod:
+    runs-on: ubuntu-latest
+    environment: quarprod
+    timeout-minutes: 360
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: quarprod/750165
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pip
+        run: pip install --quiet boto3==1.43.116
+      - name: t0-assert
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch || '1796305200' }}
+          EXPECT_T0: "2026-12-03T13:40:00Z"
+        run: |
+          got=$(date -u -d "@${SYNC_T0}" +%Y-%m-%dT%H:%M:%SZ)
+          echo "t0_assert epoch=$SYNC_T0 iso=$got expect=$EXPECT_T0"
+          test "$got" = "$EXPECT_T0"
+      - name: preflight
+        env:
+          QUARPROD_KEYS: ${{ secrets.QUARPROD_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_quarprod
+        run: timeout 120 python3 runner_quarprod_750165.py preflight
+      - name: wait-1
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-2
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-3
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-4
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-5
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-6
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-7
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-8
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-9
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-10
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-11
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-12
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-13
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-14
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-15
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-16
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-17
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-18
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-19
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-20
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-21
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-22
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-23
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-24
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-25
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-26
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-27
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-28
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-29
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-30
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-31
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-32
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-33
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: wait-34
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod_750165.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 15
+        env:
+          QUARPROD_KEYS: ${{ secrets.QUARPROD_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_quarprod
+          CAP: "400"
+          WALL_S: "300"
+          S2_MAX_S: "240"
+          FIRE_HARD_S: "900"
+          MAX_THREADS: "32"
+        run: timeout 870 python3 runner_quarprod_750165.py fire
+      - name: sum
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_quarprod
+        run: timeout 180 python3 runner_quarprod_750165.py sum
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quarprod-all
+          path: |
+            out_quarprod
+          if-no-files-found: warn
