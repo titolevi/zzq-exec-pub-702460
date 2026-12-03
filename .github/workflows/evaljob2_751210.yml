@@ -1,0 +1,166 @@
+name: evaljob2_751210
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: 'ISO T0 (asserted vs t0_epoch)'
+        required: false
+        default: '2026-12-03T15:10:00Z'
+      t0_epoch:
+        description: 'epoch of T0'
+        required: false
+        default: '1796310600'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: evaljob2_751210
+  cancel-in-progress: false
+env:
+  SYNC_T0: ${{ github.event.inputs.sync_t0 || '2026-12-03T15:10:00Z' }}
+  T0_EPOCH: ${{ github.event.inputs.t0_epoch || '1796310600' }}
+  CAP: '200'
+  WALL: '600'
+  FIRE_BUDGET: '900'
+  INTENT: '751210'
+  TAG: EVALJOB2
+  EVALJOB2_KEYS: ${{ secrets.EVALJOB2_KEYS }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: evaljob2
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: evaljob2/751210
+      - name: deps
+        run: |
+          set -e
+          python3 -m pip -q install --disable-pip-version-check --target pylib --upgrade "boto3==1.44.18" "botocore==1.44.18" cryptography
+          echo "PYTHONPATH=$PWD/pylib" >> "$GITHUB_ENV"
+          PYTHONPATH="$PWD/pylib" python3 -c "import boto3,botocore;print('DEPS boto3',boto3.__version__,'botocore',botocore.__version__)"
+      - name: t0-assert
+        run: |
+          set -e
+          A=$(date -u -d "$SYNC_T0" +%s)
+          ISO_A=$(date -u -d "@$A" +%Y-%m-%dT%H:%M:%SZ)
+          ISO_B=$(date -u -d "@$T0_EPOCH" +%Y-%m-%dT%H:%M:%SZ)
+          echo "T0_ASSERT iso=$SYNC_T0 epoch_in=$T0_EPOCH epoch_calc=$A iso_a=$ISO_A iso_b=$ISO_B"
+          [ "$A" = "$T0_EPOCH" ] || { echo "T0 MISMATCH epoch"; exit 1; }
+          [ "$ISO_A" = "$ISO_B" ] || { echo "T0 MISMATCH iso_roundtrip"; exit 1; }
+          [ "$ISO_A" = "$SYNC_T0" ] || { echo "T0 MISMATCH iso_input"; exit 1; }
+      - name: preflight
+        run: python3 runner_evaljob2_751210.py preflight
+      - name: wait-1
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-2
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-3
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-4
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-5
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-6
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-7
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-8
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-9
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-10
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-11
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-12
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-13
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-14
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-15
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-16
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-17
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-18
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-19
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-20
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-21
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-22
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-23
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-24
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-25
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-26
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-27
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: wait-28
+        timeout-minutes: 10
+        run: python3 runner_evaljob2_751210.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 17
+        run: |
+          set -o pipefail
+          timeout 880 python3 runner_evaljob2_751210.py fire 2>&1 | tail -n 300
+          rc=${PIPESTATUS[0]}
+          echo "FIRE_EXIT=$rc"
+          exit $rc
+        continue-on-error: true
+      - name: sum
+        if: always()
+        timeout-minutes: 6
+        run: |
+          set -o pipefail
+          timeout 300 python3 runner_evaljob2_751210.py sum 2>&1 | tail -n 120
+          rc=${PIPESTATUS[0]}
+          echo "SUM_EXIT=$rc"
+          exit $rc
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaljob2-all
+          path: out
+          if-no-files-found: warn
+          retention-days: 5
