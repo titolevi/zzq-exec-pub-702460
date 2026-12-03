@@ -1,1 +1,1 @@
-aliasfan stub (intent 754969) - do not edit
+STUB aliasfan/754969 cleaned (intent 755780, verdict ALIAS_PARTIAL)
