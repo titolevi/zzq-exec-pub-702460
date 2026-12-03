@@ -1,1 +1,1 @@
-STUB agentrt3c/746849 (AGENTRT3C-1: flow prompt-node modelId -> us./global. inference profile ARN, NO temperature key + bounded <=3 parameter-sanitize retry + corrected InvokeFlow event-stream parsing; S2 variant matrix + 10v10 barrier vs bare InvokeModel; S1B readback unquote fix; runner in branch)
+STUB agentrt3c/746849 cleaned (intent 748458)
