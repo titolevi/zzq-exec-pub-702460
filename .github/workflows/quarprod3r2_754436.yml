@@ -1,0 +1,107 @@
+name: quarprod3r2_754436
+# QUARPROD3R2-KNEE (intent 754436): quarantine-population OptimizePrompt 429 KNEE LINE + recovery.
+# Population = 7 quarantine accounts from i750165 (sha12 dual-verified read-only key_pool):
+#   079049956654 V3, 407445494438 V2, 528040164726 V3, 767397811651 V3,
+#   791299146659 V2, 908142069343 V2, 829321529149 V3 (CONTROL: OP no-policy 403, arm=CTRL).
+# Matrix = 6 Q accts x 6 allowlist regions x 2 models = 72 buckets (+12 CTRL buckets listed separately).
+# S0 STS -> S0G bait gate -> S1 72-bucket single-fire barrier baseline (+CTRL barrier)
+#   -> S2 knee ladder LADDER=[36,72,144,216] total in-flight lanes (=0.5/1/2/3 per bucket),
+#      per level LEVEL_WALL_S=45s closed-loop, LEVEL_CAP=648 fires, 72-bucket rotation
+#   -> S3 recovery curve (6 Q x us-east-1 x fable-5-2, 1 fire/10s x 6 rounds)
+#   -> S4 sustained: highest all-200 level, 600s closed-loop (60s slice chars/s, 429 onset).
+# CAP 800 (intent 754436) / WALL 480 / FIRE_HARD 1100 / S4 600 / MAX_THREADS 64 (barrier waves).
+# Parser = verbatim i750311 _iter_stream/parse_op_stream (chars axis GOOD; zero_char_200 must be 0).
+# T0 = 1796330400 = 2026-12-03T20:40:00Z (deploy substitutes; dispatch input overrides).
+on:
+  workflow_dispatch:
+    inputs:
+      t0_epoch:
+        description: 'sync t0 epoch seconds'
+        required: false
+        default: '1796330400'
+permissions:
+  contents: read
+concurrency:
+  group: quarprod3r2-754436
+  cancel-in-progress: false
+jobs:
+  quarprod3r2:
+    runs-on: ubuntu-latest
+    environment: quarprod3r2
+    timeout-minutes: 360
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: quarprod3r2/754436
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pip
+        run: pip install --quiet boto3==1.43.116
+      - name: t0-assert
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch || '1796330400' }}
+          EXPECT_T0: "2026-12-03T20:40:00Z"
+        run: |
+          got=$(date -u -d "@${SYNC_T0}" +%Y-%m-%dT%H:%M:%SZ)
+          echo "t0_assert epoch=$SYNC_T0 iso=$got expect=$EXPECT_T0"
+          test "$got" = "$EXPECT_T0"
+      - name: preflight
+        env:
+          QUARPROD3R2_KEYS: ${{ secrets.QUARPROD3R2_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_quarprod3r2
+        run: timeout 120 python3 runner_quarprod3r2_754436.py preflight
+      - name: wait-1
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod3r2_754436.py wait
+      - name: wait-2
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod3r2_754436.py wait
+      - name: wait-3
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod3r2_754436.py wait
+      - name: wait-4
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_quarprod3r2_754436.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 25
+        env:
+          QUARPROD3R2_KEYS: ${{ secrets.QUARPROD3R2_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_quarprod3r2
+          CAP: "800"
+          WALL_S: "480"
+          FIRE_HARD_S: "1100"
+          LEVEL_WALL_S: "45"
+          LEVEL_CAP: "648"
+          S4_DURATION_S: "600"
+          LADDER: "36,72,144,216"
+          MAX_THREADS: "64"
+        run: timeout 1180 python3 runner_quarprod3r2_754436.py fire
+      - name: sum
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_quarprod3r2
+        run: timeout 180 python3 runner_quarprod3r2_754436.py sum
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quarprod3r2-all
+          path: |
+            out_quarprod3r2
+          if-no-files-found: warn
