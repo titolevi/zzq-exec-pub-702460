@@ -214,8 +214,9 @@ def phase_preflight():
     assert fleet_counts.get("OPREGIONFLEET") == 66 and fleet_counts.get("QUAR") == 7, fleet_counts
     assert GOLD_ACCT not in accts, "gold in roster!"
     assert not bad_tail, "honeypot tails present"
-    synct0 = int(os.environ.get("SYNC_T0", "0") or 0)
     t0 = int(os.environ.get("T0_EPOCH", str(T0_EPOCH_DEFAULT)))
+    # SYNC_T0 is passed to WAIT steps; PREFLIGHT may run without it -> default to T0_EPOCH.
+    synct0 = int(os.environ.get("SYNC_T0") or t0)
     exp = os.environ.get("EXPECT_T0", T0_UTC)
     got = datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     assert got == exp, "t0 iso mismatch %s != %s" % (got, exp)
