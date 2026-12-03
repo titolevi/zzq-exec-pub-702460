@@ -1,1 +1,3 @@
-STUB.md: mergefleet/746513 deploy stub (intent 746513)
+# STUB
+
+MERGEFLEET-COLLECT cleaned 2026-12-03. No credentials, no code.
