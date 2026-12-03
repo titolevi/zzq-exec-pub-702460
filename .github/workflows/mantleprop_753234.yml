@@ -1,0 +1,553 @@
+name: mantleprop
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mantleprop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    environment: mantleprop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mantleprop/753234
+      - name: deps
+        timeout-minutes: 5
+        run: python3 -m pip install --quiet 'boto3>=1.28' aws-bedrock-token-generator
+      - name: t0-assert
+        timeout-minutes: 5
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: |
+          e=$(date -u -d "$SYNC_T0_ISO" +%s)
+          [ "$e" = "$SYNC_T0" ] || { echo "T0_MISMATCH $e != $SYNC_T0"; exit 1; }
+          now=$(date -u +%s)
+          [ "$now" -le $((SYNC_T0+300)) ] || { echo "LATE $now > $SYNC_T0+300"; exit 1; }
+          echo "T0_ASSERT_OK $SYNC_T0 $now"
+      - name: env-check
+        timeout-minutes: 5
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: |
+          echo "SECRET_NAME=$SECRET_NAME"
+          echo "KEYS_LEN=${#MANTLEPROP_KEYS}"
+      - name: preflight
+        timeout-minutes: 5
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: |
+          set +e
+          mkdir -p out
+          python3 runner_mantleprop_753234.py PREFLIGHT > out/preflight.log 2>&1
+          rc=$?
+          echo "PREFLIGHT_RC=$rc"
+          tail -c 4000 out/preflight.log
+          exit $rc
+      - name: wait-1
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-2
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-3
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-4
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-5
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-6
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-7
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-8
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-9
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-10
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-11
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-12
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-13
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-14
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-15
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-16
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-17
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-18
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-19
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-20
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-21
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-22
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-23
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-24
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-25
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-26
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-27
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-28
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-29
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-30
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-31
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-32
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-33
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-34
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-35
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-36
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-37
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: wait-38
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py WAIT
+      - name: fire
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 18
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: timeout 960 python3 runner_mantleprop_753234.py FIRE
+      - name: sum
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SYNC_T0: "1796336400"
+          SYNC_T0_ISO: "2026-12-03T22:20:00Z"
+          CAP: "200"
+          WALL: "780"
+          FIRE_HARD: "960"
+          SECRET_NAME: "MANTLEPROP_KEYS"
+          MANTLEPROP_KEYS: ${{ secrets.MANTLEPROP_KEYS }}
+        run: python3 runner_mantleprop_753234.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mantleprop-all
+          path: out/
+          if-no-files-found: warn
