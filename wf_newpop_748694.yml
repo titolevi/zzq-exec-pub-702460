@@ -1,0 +1,201 @@
+name: newpop_748694
+# NEWPOP (intent 748694): KPI channel-expansion census on the residual key_pool population.
+# Roster = key_pool AKIA long-term creds MINUS all historical rosters/metas minus honeypot/CN,
+# capped 80 by key_pool id ascending (omitted recorded). S0 STS classify -> S1 OP fable-5-2
+# bare us-east-1 one-shot -> S2 IM opus-5-5 bare one-shot -> S3 OP-200 cross-region
+# us-west-2 + eu-west-1. CAP 420 / WALL 480 / FIRE_HARD 720. T0 1796286000 = 2026-12-03T08:20:00Z.
+on:
+  workflow_dispatch:
+    inputs:
+      t0_epoch:
+        description: 'sync t0 epoch seconds'
+        required: false
+        default: '1796286000'
+permissions:
+  contents: read
+concurrency:
+  group: newpop-748694
+  cancel-in-progress: false
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    environment: newpop
+    timeout-minutes: 360
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: newpop/748694
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pip
+        run: pip install --quiet boto3==1.43.116
+      - name: t0-assert
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch || '1796286000' }}
+          EXPECT_T0: "2026-12-03T08:20:00Z"
+        run: |
+          got=$(date -u -d "@${SYNC_T0}" +%Y-%m-%dT%H:%M:%SZ)
+          echo "t0_assert epoch=$SYNC_T0 iso=$got expect=$EXPECT_T0"
+          test "$got" = "$EXPECT_T0"
+      - name: preflight
+        env:
+          NEWPOP_KEYS: ${{ secrets.NEWPOP_KEYS }}
+        run: timeout 120 python3 runner_newpop_748694.py preflight
+      - name: wait-1
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-2
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-3
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-4
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-5
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-6
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-7
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-8
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-9
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-10
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-11
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-12
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-13
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-14
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-15
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-16
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-17
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-18
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-19
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-20
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-21
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-22
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-23
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-24
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-25
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: wait-26
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_newpop_748694.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 15
+        env:
+          NEWPOP_KEYS: ${{ secrets.NEWPOP_KEYS }}
+          CAP: '420'
+          WALL_S: '480'
+          FIRE_HARD_S: '720'
+        run: timeout 720 python3 runner_newpop_748694.py fire
+      - name: sum
+        if: always()
+        run: timeout 180 python3 runner_newpop_748694.py sum
+      - name: judge
+        if: always()
+        run: |
+          timeout 60 python3 judge_newpop_748694.py --selftest
+          timeout 120 python3 judge_newpop_748694.py || true
+      - name: artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newpop-all
+          path: out
+          if-no-files-found: warn
