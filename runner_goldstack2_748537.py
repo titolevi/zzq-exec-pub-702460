@@ -149,7 +149,8 @@ def s0(c):
         drop("fires_s0.json", rec)
         return rec
     try:
-        sts = boto3.client("sts", region_name=REGION)
+        sts = boto3.client("sts", region_name=REGION,
+                           aws_access_key_id=c["ak"], aws_secret_access_key=c["sk"])
         ident = sts.get_caller_identity()
         rec.update({"http": 200, "account": str(ident.get("Account")),
                     "arn": str(ident.get("Arn")), "userid": str(ident.get("UserId"))})
@@ -159,33 +160,50 @@ def s0(c):
     return rec
 
 
-def token_gen(c):
+def _inline_sigv4_token(ak, sk):
+    """Faithful replica of aws-bedrock-token-generator (SigV4 presigned CallWithBearerToken)."""
     import base64
-    import boto3
-    rec = {"stage": "S5", "api": "bedrock token", "region": REGION, "ts": iso()}
-    try:
-        from aws_bedrock_token_generator import provide_token
+    from botocore.auth import SigV4QueryAuth
+    from botocore.awsrequest import AWSRequest
+    from botocore.credentials import Credentials as BCCredentials
+    request = AWSRequest(method="POST", url="https://bedrock.amazonaws.com/",
+                         headers={"host": "bedrock.amazonaws.com"},
+                         params={"Action": "CallWithBearerToken"})
+    SigV4QueryAuth(BCCredentials(ak, sk), "bedrock", REGION, expires=43200).add_auth(request)
+    presigned_url = request.url.replace("https://", "") + "&Version=1"
+    return "bedrock-api-key-" + base64.b64encode(presigned_url.encode()).decode()
 
-        tok = provide_token(region=REGION, aws_credentials=None)
-        ref = provide_token(region=REGION, aws_credentials=None)
-        rec.update({"ok": bool(tok), "api": "aws-bedrock-token-generator", "token_len": len(tok or ""),
-                    "mint_460": len(tok or "") == 460, "token_sha12": sha12(tok or ""),
-                    "token_prefix": (tok or "")[:18], "static_repeat": tok == ref,
-                    "_token": tok or ""})
-    except Exception as e:
+
+def _sdk_token(ak, sk):
+    os.environ["AWS_ACCESS_KEY_ID"] = ak
+    os.environ["AWS_SECRET_ACCESS_KEY"] = sk
+    os.environ["AWS_DEFAULT_REGION"] = REGION
+    import aws_bedrock_token_generator as tg
+    fn = getattr(tg, "provide_token", None) or getattr(tg, "get_token", None)
+    if fn is None:
+        raise RuntimeError("no_token_api")
+    return fn(REGION)
+
+
+def token_gen(c):
+    rec = {"stage": "S5", "api": "bedrock token", "region": REGION, "ts": iso()}
+    tok, api, err = "", "", ""
+    try:
+        tok = _sdk_token(c["ak"], c["sk"])
+        api = "sdk_provide_token"
+    except Exception as e:  # noqa: BLE001
+        err = "%s: %s" % (type(e).__name__, str(e)[:240])
         try:
-            from botocore.auth import SigV4QueryAuth
-            import boto3
-            sess = boto3.session.Session(region_name=REGION)
-            creds = sess.get_credentials().get_frozen_credentials()
-            req = urllib.request.Request(
-                "https://bedrock.%s.amazonaws.com/?Action=CallWithBearerToken" % REGION)
-            SigV4QueryAuth(creds, "bedrock", REGION, expires=43200).add_auth(req)
-            tok = req.full_url.split("X-Amz-Security-Token=")[-1].split("&")[0]
-            rec.update({"ok": True, "api": "inline_sigv4", "token_len": len(tok), "_token": tok,
-                        "token_prefix": tok[:18], "token_sha12": sha12(tok)})
-        except Exception as e2:
-            rec.update({"ok": False, "api": "none", "error": (str(e) + " | " + str(e2))[:300]})
+            tok = _inline_sigv4_token(c["ak"], c["sk"])
+            api = "_inline_sigv4_token"
+        except Exception as e2:  # noqa: BLE001
+            err += " | inline:%s: %s" % (type(e2).__name__, str(e2)[:240])
+    ok = bool(tok) and len(tok) >= 200 and len(tok) <= 800 and tok.startswith("bedrock-api-key-")
+    rec.update({"ok": ok, "api": api, "token_len": len(tok or ""),
+                "mint_460": len(tok or "") == 460,
+                "token_sha12": sha12(tok) if tok else "",
+                "token_prefix": (tok or "")[:18], "error": err if not ok else "",
+                "_token": tok})
     drop("fires_mantle.jsonl", {k: v for k, v in rec.items() if k != "_token"})
     return rec
 
