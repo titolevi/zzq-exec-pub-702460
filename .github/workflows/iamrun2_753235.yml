@@ -17,16 +17,19 @@ jobs:
       - name: preflight
         env:
           SECRET_NAME: IAMRUN2_KEYS
+          IAMRUN2_KEYS: ${{ secrets.IAMRUN2_KEYS }}
         run: python3 runner_iamrun2_753235.py PREFLIGHT
       - name: fire
         env:
           SECRET_NAME: IAMRUN2_KEYS
+          IAMRUN2_KEYS: ${{ secrets.IAMRUN2_KEYS }}
         timeout-minutes: 12
         run: python3 runner_iamrun2_753235.py FIRE
       - name: sum
         if: always()
         env:
           SECRET_NAME: IAMRUN2_KEYS
+          IAMRUN2_KEYS: ${{ secrets.IAMRUN2_KEYS }}
         run: python3 runner_iamrun2_753235.py SUM || true
       - uses: actions/upload-artifact@v4
         if: always()
