@@ -1,1 +1,1 @@
-STUB.md: cvprobe/748693 deploy stub (intent 748693)
+STUB cvprobe/748693 cleaned (intent 749971)
