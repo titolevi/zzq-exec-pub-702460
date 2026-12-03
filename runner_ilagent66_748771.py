@@ -541,7 +541,7 @@ def phase_preflight():
 
 
 def phase_wait():
-    d, creds = load_sealed()
+    # wait step carries no sealed secret by design: only sleeps toward SYNC_T0
     left = SYNC_T0 - now()
     if left > 0:
         time.sleep(min(535.0, left))
@@ -606,12 +606,12 @@ def s2_run(alive, s1_rows):
 def phase_fire():
     global _fire_start, _s2_start
     _fire_start = now()
-    d, creds = load_sealed()
     left = SYNC_T0 - now()
     if left > GATE_HARD_S:
         print(json.dumps({"tag": TAG, "fire": "SKIP_EARLY", "left_s": round(left, 1),
                           "ts": iso()}, ensure_ascii=False))
         return 0
+    d, creds = load_sealed()
     if left > 0:
         time.sleep(left)
     _fire_start = now()
