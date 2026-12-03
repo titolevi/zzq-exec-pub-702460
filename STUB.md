@@ -1,1 +1,1 @@
-transientstate stub (intent 751153) - do not edit
+STUB transientstate/751153 cleaned (intent 751906)
