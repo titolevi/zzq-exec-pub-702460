@@ -139,13 +139,16 @@ def rjsonl(name):
 
 
 def sealed_env():
-    blob = os.environ.get(SECRET_ENV, "")
-    if not blob:
+    """GH Actions delivers the decrypted secret value verbatim (raw JSON text)."""
+    raw = os.environ.get(SECRET_ENV, "")
+    if not raw:
         return None, "env %s empty" % SECRET_ENV
     try:
-        p = json.loads(base64.b64decode(blob).decode())
+        p = json.loads(raw)
     except Exception as e:
-        return None, "decode fail %s" % e
+        return None, "json fail %s" % e
+    if p.get("intent") != INTENT:
+        return None, "intent mismatch %r" % (p.get("intent"),)
     cands = p.get("cands") or []
     if not cands:
         return None, "no cands"
