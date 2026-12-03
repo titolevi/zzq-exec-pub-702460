@@ -1,1 +1,1 @@
-STUB.md: opregionfleet/746826 deploy stub (intent 746826)
+STUB opregionfleet/746826 cleaned (intent 746826)
