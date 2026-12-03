@@ -1,0 +1,244 @@
+name: princbucket_750014
+# PRINCBUCKET-1 (intent 750014): OptimizePrompt quota identity granularity.
+# Population = <=6 accounts from OPPROD clean-37 (decoy-filtered OP-200 census) that
+# also have >=2 key_pool AKIA for the same account (second principal axis).
+# Arms per acct: P1 main AKIA x5 / P2 GetSessionToken(900) x5 / P3 alt-principal or
+# GetFederationToken(900) x5, one-shot 60s barrier; solo controls P2 x5, P3 x5.
+# CAP 200 / WALL 300 / FIRE_HARD 900.
+# T0 default 1796302800 = 2026-12-03T13:00:00Z (OPPROD 12:20Z fire + 40 min).
+on:
+  workflow_dispatch:
+    inputs:
+      t0_epoch:
+        description: 'sync t0 epoch seconds'
+        required: false
+        default: '1796302800'
+permissions:
+  contents: read
+concurrency:
+  group: princbucket-750014
+  cancel-in-progress: false
+jobs:
+  princbucket:
+    runs-on: ubuntu-latest
+    environment: princbucket
+    timeout-minutes: 360
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: princbucket/750014
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pip
+        run: pip install --quiet boto3==1.43.116
+      - name: t0-assert
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch || '1796302800' }}
+          EXPECT_T0: "2026-12-03T13:00:00Z"
+        run: |
+          got=$(date -u -d "@${SYNC_T0}" +%Y-%m-%dT%H:%M:%SZ)
+          echo "t0_assert epoch=$SYNC_T0 iso=$got expect=$EXPECT_T0"
+          test "$got" = "$EXPECT_T0"
+      - name: preflight
+        env:
+          PRINCBUCKET_KEYS: ${{ secrets.PRINCBUCKET_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_princbucket
+        run: timeout 120 python3 runner_princbucket_750014.py preflight
+      - name: wait-1
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-2
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-3
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-4
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-5
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-6
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-7
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-8
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-9
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-10
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-11
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-12
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-13
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-14
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-15
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-16
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-17
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-18
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-19
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-20
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-21
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-22
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-23
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-24
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-25
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-26
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-27
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-28
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-29
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-30
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-31
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-32
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: wait-33
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princbucket_750014.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 15
+        env:
+          PRINCBUCKET_KEYS: ${{ secrets.PRINCBUCKET_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_princbucket
+          CAP: "200"
+          WALL_S: "300"
+          FIRE_HARD_S: "900"
+          MAX_THREADS: "32"
+          LANES: "5"
+          BARRIER_TO: "60"
+        run: timeout 870 python3 runner_princbucket_750014.py fire
+      - name: sum
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_princbucket
+        run: timeout 180 python3 runner_princbucket_750014.py sum
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: princbucket-all
+          path: |
+            out_princbucket
+          if-no-files-found: warn
