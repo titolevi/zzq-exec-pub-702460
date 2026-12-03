@@ -210,8 +210,11 @@ def s2_mint(c):
     return rec
 
 
-def s3_mantle(c, bearer):
-    rec = {"models": {}, "chats": []}
+def s3_mantle(c, bearer, wait_prop=130):
+    rec = {"models": {}, "chats": [], "prop_wait_s": wait_prop}
+    if wait_prop:
+        time.sleep(wait_prop)
+        rec["prop_wait_done"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     st, hd, bd = _http(MANTLE_BASE, "GET", "/v1/models", bearer=bearer, timeout=40)
     d = _json(bd)
     ids = []
