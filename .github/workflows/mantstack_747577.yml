@@ -37,6 +37,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
+    environment: mantstack
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
