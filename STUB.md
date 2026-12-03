@@ -1,1 +1,3 @@
-STUB.md: regionxq/752373 deploy stub (intent 752373)
+# regionxq/752373
+
+Cleaned by REGIONXQ-COLLECT (intent 753775) at 2026-12-03T18:46:31Z
