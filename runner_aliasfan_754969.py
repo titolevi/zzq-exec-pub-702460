@@ -17,7 +17,24 @@ FIRE_HARD = int(os.environ.get('FIRE_HARD', '900'))
 READ_TO = int(os.environ.get('READ_TO', '60'))
 CONNECT_TO = int(os.environ.get('CONNECT_TO', '10'))
 JOIN_MARGIN = int(os.environ.get('JOIN_MARGIN', '45'))
-SYNC_T0 = float(os.environ.get('SYNC_T0', '0') or 0)
+import calendar as _cal
+
+
+def _env_t0():
+    raw = str(os.environ.get('SYNC_T0', '') or '').strip()
+    ep = str(os.environ.get('T0_EPOCH', '') or '').strip()
+    if raw[:2] == '20':
+        try:
+            return float(_cal.timegm(time.strptime(raw, '%Y-%m-%dT%H:%M:%SZ')))
+        except Exception:
+            pass
+    try:
+        return float(raw or ep or 0)
+    except Exception:
+        return float(ep or 0)
+
+
+SYNC_T0 = _env_t0()
 MODEL_OPUS = 'anthropic.claude-opus-5-5'
 MODEL_FABLE = 'anthropic.claude-fable-5-2'
 FORMS = ['bare', 'us.', 'global.', 'eu.']
