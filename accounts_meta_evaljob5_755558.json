@@ -1,0 +1,136 @@
+{
+ "intent": 755558,
+ "tag": "EVALJOB5",
+ "source": "i748807/roster_evalplane.json + i749972 decoy + i750462 RESULTS (OPEN_METRIC clean_open)",
+ "exclusion": {
+  "FLEET2": 8,
+  "ALIASFAN": 3,
+  "OPBILLAMP": 3,
+  "OPBILLU": 3,
+  "MANTLEPROP": 15
+ },
+ "excluded_total": 32,
+ "n_picked": 10,
+ "accounts": [
+  {
+   "acct": "078383102047",
+   "acct_sha12": "88d1a15ea637",
+   "ak_sha12": "ec5d997729a9",
+   "sk_sha12": "607f67e1973a",
+   "pool_id": 208009,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opresid",
+   "role": "",
+   "family": "",
+   "pool_name": ""
+  },
+  {
+   "acct": "348425779969",
+   "acct_sha12": "4f1d12604646",
+   "ak_sha12": "b02579d69ca3",
+   "sk_sha12": "64d3f28afccf",
+   "pool_id": 512056453,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opresid",
+   "role": "",
+   "family": "",
+   "pool_name": "[task440/#661619] AWS acct348425779969 LIST_ONLY 126"
+  },
+  {
+   "acct": "729771590957",
+   "acct_sha12": "143230a3d081",
+   "ak_sha12": "abb8f3063062",
+   "sk_sha12": "b9cbb86c5268",
+   "pool_id": 95394,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opresid",
+   "role": "",
+   "family": "",
+   "pool_name": "awsb227:590957:arn:aws:iam::729771590957:root"
+  },
+  {
+   "acct": "874632206287",
+   "acct_sha12": "031214beec68",
+   "ak_sha12": "c5c9bd1859ce",
+   "sk_sha12": "69558b3cb11b",
+   "pool_id": 512056451,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opresid",
+   "role": "",
+   "family": "",
+   "pool_name": "[task440/#661619] AWS acct874632206287 LIST_ONLY 126"
+  },
+  {
+   "acct": "207004411027",
+   "acct_sha12": "d9b2278163f3",
+   "ak_sha12": "f6c538bf90a4",
+   "sk_sha12": "5b9ce9e56474",
+   "pool_id": 256126,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opfleet4",
+   "role": "",
+   "family": "",
+   "pool_name": "i481040-bedrock-95588"
+  },
+  {
+   "acct": "239099876185",
+   "acct_sha12": "e94369747734",
+   "ak_sha12": "4a245dbf7178",
+   "sk_sha12": "25fba64dcb2b",
+   "pool_id": 95590,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opfleet4",
+   "role": "",
+   "family": "",
+   "pool_name": "awsb227:876185:ava_project"
+  },
+  {
+   "acct": "267382857713",
+   "acct_sha12": "7a9b60bc10ad",
+   "ak_sha12": "d9ed0109b44a",
+   "sk_sha12": "847ed2edcd89",
+   "pool_id": 256125,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opfleet4",
+   "role": "",
+   "family": "",
+   "pool_name": "i481040-bedrock-95587"
+  },
+  {
+   "acct": "353277056410",
+   "acct_sha12": "f1bc3e4cf859",
+   "ak_sha12": "5809a654e035",
+   "sk_sha12": "f1cdcc971116",
+   "pool_id": 95593,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opfleet4",
+   "role": "",
+   "family": "",
+   "pool_name": "awsb227:056410:arn:aws:iam::353277056410:root"
+  },
+  {
+   "acct": "394166652127",
+   "acct_sha12": "ac4bdfa0fb60",
+   "ak_sha12": "e28586e9c1e6",
+   "sk_sha12": "0d304cf7a606",
+   "pool_id": 256116,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opfleet4",
+   "role": "",
+   "family": "",
+   "pool_name": "i481040-bedrock-95563"
+  },
+  {
+   "acct": "468502420757",
+   "acct_sha12": "28de0717b0ae",
+   "ak_sha12": "1d6d9362bbe5",
+   "sk_sha12": "5f0c63b7e5b2",
+   "pool_id": 512056452,
+   "fleet": "OPREGIONFLEET",
+   "subfleet": "opfleet4",
+   "role": "",
+   "family": "",
+   "pool_name": "[task440/#661619] AWS acct468502420757 LIST_ONLY 126"
+  }
+ ]
+}
