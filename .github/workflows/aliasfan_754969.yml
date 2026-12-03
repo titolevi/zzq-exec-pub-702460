@@ -1,0 +1,146 @@
+name: aliasfan_754969
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: 'ISO T0 (asserted vs t0_epoch)'
+        required: false
+        default: '2026-12-03T23:40:00Z'
+      t0_epoch:
+        description: 'epoch of T0'
+        required: false
+        default: '1796341200'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: aliasfan_754969
+  cancel-in-progress: false
+env:
+  SYNC_T0: ${{ github.event.inputs.sync_t0 || '2026-12-03T23:40:00Z' }}
+  T0_EPOCH: ${{ github.event.inputs.t0_epoch || '1796341200' }}
+  CAP: '600'
+  FIRE_HARD: '900'
+  INTENT: '754969'
+  TAG: ALIASFAN
+  OUT_DIR: out
+  ALIASFAN_KEYS: ${{ secrets.ALIASFAN_KEYS }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: aliasfan
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: aliasfan/754969
+      - name: deps
+        run: |
+          set -e
+          python3 -m pip -q install --disable-pip-version-check --target pylib --upgrade "boto3==1.44.18" "botocore==1.44.18" cryptography
+          echo "PYTHONPATH=$PWD/pylib" >> "$GITHUB_ENV"
+          PYTHONPATH="$PWD/pylib" python3 -c "import boto3,botocore;print('DEPS boto3',boto3.__version__,'botocore',botocore.__version__)"
+      - name: t0-assert
+        run: |
+          set -e
+          A=$(date -u -d "$SYNC_T0" +%s)
+          ISO_A=$(date -u -d "@$A" +%Y-%m-%dT%H:%M:%SZ)
+          ISO_B=$(date -u -d "@$T0_EPOCH" +%Y-%m-%dT%H:%M:%SZ)
+          echo "T0_ASSERT iso=$SYNC_T0 epoch_in=$T0_EPOCH epoch_calc=$A iso_a=$ISO_A iso_b=$ISO_B"
+          [ "$A" = "$T0_EPOCH" ] || { echo "T0 MISMATCH epoch"; exit 1; }
+          [ "$ISO_A" = "$ISO_B" ] || { echo "T0 MISMATCH iso_roundtrip"; exit 1; }
+          [ "$ISO_A" = "$SYNC_T0" ] || { echo "T0 MISMATCH iso_input"; exit 1; }
+          NOW=$(date -u +%s)
+          LEFT=$((T0_EPOCH - NOW))
+          echo "T0_WINDOW now=$NOW left_s=$LEFT"
+          [ "$LEFT" -le 21600 ] || { echo "T0 TOO FAR (>6h) -> refuse"; exit 1; }
+      - name: preflight
+        run: python3 runner_aliasfan_754969.py preflight
+      - name: wait-1
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-2
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-3
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-4
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-5
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-6
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-7
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-8
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-9
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-10
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-11
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-12
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-13
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-14
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: wait-15
+        if: always()
+        timeout-minutes: 30
+        run: timeout 560 python3 runner_aliasfan_754969.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 27
+        run: |
+          set -o pipefail
+          timeout 1500 python3 runner_aliasfan_754969.py fire 2>&1 | tail -n 300
+          rc=${PIPESTATUS[0]}
+          echo "FIRE_EXIT=$rc"
+          exit $rc
+        continue-on-error: true
+      - name: sum
+        if: always()
+        timeout-minutes: 5
+        run: |
+          set -o pipefail
+          timeout 280 python3 runner_aliasfan_754969.py sum 2>&1 | tail -n 120
+          rc=${PIPESTATUS[0]}
+          echo "SUM_EXIT=$rc"
+          exit $rc
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliasfan-all
+          path: out
+          if-no-files-found: warn
+          retention-days: 5
