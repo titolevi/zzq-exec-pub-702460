@@ -1,1 +1,1 @@
-STUB.md: opregiongrant/749108 deploy stub (intent 749108)
+STUB opregiongrant/749108 cleaned (intent 749108)
