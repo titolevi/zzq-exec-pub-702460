@@ -1,0 +1,31 @@
+name: agentadmin_753537
+on:
+  workflow_dispatch:
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: agentadmin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agentadmin/753537
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        env:
+          AGENTADMIN_KEYS: ${{ secrets.AGENTADMIN_KEYS }}
+        run: python3 runner_agentadmin_753537.py preflight
+      - name: fire
+        env:
+          AGENTADMIN_KEYS: ${{ secrets.AGENTADMIN_KEYS }}
+        run: python3 runner_agentadmin_753537.py fire
+      - name: sum
+        env:
+          AGENTADMIN_KEYS: ${{ secrets.AGENTADMIN_KEYS }}
+        run: python3 runner_agentadmin_753537.py sum
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agentadmin-all
+          path: out_agentadmin/
+          if-no-files-found: error
