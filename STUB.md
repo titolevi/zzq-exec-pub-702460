@@ -1,1 +1,1 @@
-STUB.md: batchplane/748714 deploy stub (intent 748714)
+STUB batchplane/748714 cleaned (intent 750109)
