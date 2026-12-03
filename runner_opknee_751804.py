@@ -551,11 +551,17 @@ def phase_s2_top(alive):
 def phase_fire():
     global _fire_start
     t0, creds = load_creds()
-    if t0 and abs(now() - t0) > 30:
-        print("T0_GUARD: now=%s target=%s" % (iso(), iso(t0)), flush=True)
-        emit("markers_fire.jsonl", {"stage": "T0_GUARD", "now": iso(), "target": iso(t0), "ep": now()})
-        sys.exit(2)
-    emit("markers_fire.jsonl", {"stage": "FIRE_START", "n_cands": len(creds), "ep": now()})
+    target = t0 or SYNC_T0
+    left = target - now()
+    if left > 0:
+        # wait-chain may hand over early if step overheads ran short
+        time.sleep(min(left, 300))
+    if now() < target - 120:
+        emit("markers_fire.jsonl", {"stage": "TOO_EARLY", "now": iso(), "target": iso(target), "ep": now()})
+        print("TOO_EARLY now=%d target=%d" % (now(), target), flush=True)
+        return
+    emit("markers_fire.jsonl", {"stage": "FIRE_START", "n_cands": len(creds), "target": iso(target),
+                                "started": iso(), "late_s": round(now() - target, 1), "ep": now()})
     alive = []
     for c in creds:
         r = sts_check(c)
