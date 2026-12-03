@@ -328,7 +328,7 @@ def load_creds():
     if not raw:
         raise SystemExit('missing %s' % SECRET_ENV)
     obj = json.loads(raw)
-    creds = obj.get('creds') or []
+    creds = obj.get('creds') or obj.get('accounts') or []
     assert creds, 'empty creds'
     for c in creds:
         if 'ak' not in c or 'sk' not in c:
