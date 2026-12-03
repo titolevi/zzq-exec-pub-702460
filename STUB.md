@@ -1,1 +1,3 @@
-STUB marketcred/745505 (MARKETCRED-1: credits CE/freetier + marketplace enumeration + tier-a subscribe retest; runner in branch)
+# STUB
+
+OPFLEET4-COLLECT cleaned 2026-12-02. No credentials, no code.
