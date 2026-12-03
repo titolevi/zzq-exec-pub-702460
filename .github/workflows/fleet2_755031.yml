@@ -1,0 +1,192 @@
+name: fleet2_755031
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  T0_EPOCH: "1796343000"
+concurrency:
+  group: fleet2-755031
+  cancel-in-progress: false
+jobs:
+  fleet2:
+    runs-on: ubuntu-latest
+    environment: fleet2
+    timeout-minutes: 360
+    env:
+      FLEET2_KEYS: ${{ secrets.FLEET2_KEYS }}
+      OUT_DIR: out_fleet2
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: fleet2/755031
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pip
+        run: pip install --quiet boto3==1.43.116
+      - name: t0-assert
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch || '1796343000' }}
+          EXPECT_T0: "2026-12-04T00:10:00Z"
+        run: |
+          got=$(date -u -d "@${SYNC_T0}" +%Y-%m-%dT%H:%M:%SZ)
+          echo "t0_assert epoch=$SYNC_T0 iso=$got expect=$EXPECT_T0"
+          test "$got" = "$EXPECT_T0"
+      - name: preflight
+        env:
+          FLEET2_KEYS: ${{ secrets.FLEET2_KEYS }}
+          OUT_DIR: out_fleet2
+        run: timeout 120 python3 runner_fleet2_755031.py preflight
+      - name: wait-1
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-2
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-3
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-4
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-5
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-6
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-7
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-8
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-9
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-10
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-11
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-12
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-13
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-14
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-15
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-16
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: wait-17
+        if: always()
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          SYNC_T0: "1796343000"
+        run: timeout 570 python3 runner_fleet2_755031.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 25
+        env:
+          FLEET2_KEYS: ${{ secrets.FLEET2_KEYS }}
+          OUT_DIR: out_fleet2
+          CAP: "1600"
+          WALL_S: "900"
+          FIRE_HARD_S: "1200"
+          S1_DUR_S: "90"
+          TIER_DUR_S: "75"
+          S3_DUR_S: "90"
+          COOL_S: "60"
+          ACCT_STAGGER: "3.0"
+          LANE_STAGGER: "1.0"
+        run: timeout 1180 python3 runner_fleet2_755031.py fire
+      - name: sum
+        if: always()
+        env:
+          OUT_DIR: out_fleet2
+        run: timeout 180 python3 runner_fleet2_755031.py sum
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fleet2-all
+          path: |
+            out_fleet2
+          if-no-files-found: warn
+          retention-days: 7
