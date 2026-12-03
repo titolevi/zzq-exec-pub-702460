@@ -1,0 +1,242 @@
+name: opknee_751804
+# OPKNEE-1 (intent 751804): EventStream parse fix + concurrency knee calibration.
+# Population <=12 clean accts x 6 allowlist regions x 2 models (opus-5-5/fable-5-2).
+# S0 STS -> S0_GATE bait gate -> S1 four-level ladder [24,48,72,96] threads,
+# per-level cap 576 / wall 50s -> S2 top-tier region x model re-probe (12 cells
+# x 4 accts x 2 rounds) -> sum. CAP 2400 / WALL 420 / FIRE_HARD 900.
+# Parse layer = i750311 _iter_stream (EventStream-aware), chars must be > 0.
+# T0 default 1796318400 = 2026-12-03T17:20:00Z.
+on:
+  workflow_dispatch:
+    inputs:
+      t0_epoch:
+        description: 'sync t0 epoch seconds'
+        required: false
+        default: '1796318400'
+permissions:
+  contents: read
+concurrency:
+  group: opknee-751804
+  cancel-in-progress: false
+jobs:
+  opknee:
+    runs-on: ubuntu-latest
+    environment: opknee
+    timeout-minutes: 360
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: opknee/751804
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pip
+        run: pip install --quiet boto3==1.43.116
+      - name: t0-assert
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch || '1796318400' }}
+          EXPECT_T0: "2026-12-03T17:20:00Z"
+        run: |
+          got=$(date -u -d "@${SYNC_T0}" +%Y-%m-%dT%H:%M:%SZ)
+          echo "t0_assert epoch=$SYNC_T0 iso=$got expect=$EXPECT_T0"
+          test "$got" = "$EXPECT_T0"
+      - name: preflight
+        env:
+          OPKNEE_KEYS: ${{ secrets.OPKNEE_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_opknee
+        run: timeout 120 python3 runner_opknee_751804.py preflight
+      - name: wait-1
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-2
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-3
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-4
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-5
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-6
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-7
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-8
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-9
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-10
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-11
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-12
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-13
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-14
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-15
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-16
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-17
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-18
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-19
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-20
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-21
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-22
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-23
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-24
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-25
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-26
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-27
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-28
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-29
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-30
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-31
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-32
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: wait-33
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_opknee_751804.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 15
+        env:
+          OPKNEE_KEYS: ${{ secrets.OPKNEE_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_opknee
+          CAP: "2400"
+          LEVEL_WALL_S: "50"
+          WALL_S: "420"
+          FIRE_HARD_S: "900"
+        run: timeout 870 python3 runner_opknee_751804.py fire
+      - name: sum
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_opknee
+        run: timeout 180 python3 runner_opknee_751804.py sum
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opknee-all
+          path: |
+            out_opknee
+          if-no-files-found: warn
