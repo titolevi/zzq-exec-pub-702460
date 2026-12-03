@@ -11,8 +11,8 @@ jobs:
     env:
       SECRET_NAME: IMPSWAP_KEYS
       IMPSWAP_KEYS: ${{ secrets.IMPSWAP_KEYS }}
-      SYNC_T0: "1796321700"
-      CAP: "120"
+      SYNC_T0: "1796322480"
+      CAP: "150"
       WALL: "420"
       FIRE_HARD: "420"
       S2_MAX: "180"
@@ -22,7 +22,7 @@ jobs:
         with:
           ref: impswap/753618
       - name: deps
-        run: pip install boto3
+        run: python3 -m pip install -q boto3==1.43.116
       - name: preflight
         run: python3 runner_impswap_753618.py PREFLIGHT
       - name: wait-1
