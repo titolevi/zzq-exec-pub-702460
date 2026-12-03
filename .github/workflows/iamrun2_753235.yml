@@ -1,0 +1,36 @@
+name: iamrun2_753235
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    environment: iamrun2
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: iamrun2/753235
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: preflight
+        env:
+          SECRET_NAME: IAMRUN2_KEYS
+        run: python3 runner_iamrun2_753235.py PREFLIGHT
+      - name: fire
+        env:
+          SECRET_NAME: IAMRUN2_KEYS
+        timeout-minutes: 12
+        run: python3 runner_iamrun2_753235.py FIRE
+      - name: sum
+        if: always()
+        env:
+          SECRET_NAME: IAMRUN2_KEYS
+        run: python3 runner_iamrun2_753235.py SUM || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iamrun2-all
+          path: out/
+          if-no-files-found: warn
