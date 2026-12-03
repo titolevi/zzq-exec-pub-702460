@@ -197,7 +197,11 @@ def load_sealed():
     s = os.environ.get(SECRET_ENV) or ""
     if not s:
         raise SystemExit("missing sealed env %s" % SECRET_ENV)
-    d = json.loads(base64.b64decode(s).decode("utf-8"))
+    txt = s.strip()
+    try:
+        d = json.loads(txt)
+    except Exception:
+        d = json.loads(base64.b64decode(txt).decode("utf-8"))
     creds = d.get("creds") or []
     if not creds:
         raise SystemExit("sealed has no creds")
