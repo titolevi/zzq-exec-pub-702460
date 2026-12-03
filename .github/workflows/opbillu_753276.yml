@@ -64,7 +64,7 @@ jobs:
           exit $rc
       - name: wait-1
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -76,7 +76,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-2
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -88,7 +88,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-3
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -100,7 +100,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-4
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -112,7 +112,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-5
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -124,7 +124,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-6
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -136,7 +136,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-7
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -148,7 +148,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-8
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -160,7 +160,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-9
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -172,7 +172,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-10
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -184,7 +184,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-11
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -196,7 +196,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-12
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -208,7 +208,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-13
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -220,7 +220,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-14
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -232,7 +232,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-15
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -244,7 +244,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-16
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -256,7 +256,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-17
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -268,7 +268,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-18
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -280,7 +280,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-19
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -292,7 +292,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-20
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -304,7 +304,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-21
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -316,7 +316,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-22
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -328,7 +328,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-23
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -340,7 +340,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-24
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -352,7 +352,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-25
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -364,7 +364,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-26
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -376,7 +376,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-27
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -388,7 +388,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-28
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -400,7 +400,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-29
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -412,7 +412,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-30
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -424,7 +424,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-31
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -436,7 +436,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-32
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
@@ -448,7 +448,7 @@ jobs:
         run: python3 runner_opbillu_753276.py WAIT
       - name: wait-33
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SYNC_T0: "1796334600"
           SYNC_T0_ISO: "2026-12-03T21:50:00Z"
