@@ -1,0 +1,180 @@
+name: goldmdiag-748074
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: "T0 ISO8601"
+        required: true
+        default: "2026-12-03T06:40:00Z"
+      t0_epoch:
+        description: "T0 epoch"
+        required: true
+        default: "1796280000"
+permissions:
+  contents: read
+concurrency:
+  group: goldmdiag-748074
+  cancel-in-progress: false
+env:
+  SYNC_T0: ${{ inputs.t0_epoch }}
+  SYNC_T0_ISO: ${{ inputs.sync_t0 }}
+  EXPECT_T0: ${{ inputs.t0_epoch }}
+  CAP: "120"
+  WALL: "300"
+  SECRET_NAME: "GOLMDIAG_KEYS"
+  GOLMDIAG_KEYS: ${{ secrets.GOLMDIAG_KEYS }}
+jobs:
+  goldmdiag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    environment: goldmdiag
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: goldmdiag/748074
+      - name: deps
+        timeout-minutes: 5
+        run: python3 -m pip install --quiet boto3
+      - name: t0-assert
+        timeout-minutes: 5
+        run: |
+          A=$(date -u -d "$SYNC_T0_ISO" +%s)
+          test "$A" = "$SYNC_T0"
+          B=$(date -u -d "@$SYNC_T0" +%Y-%m-%dT%H:%M:%SZ)
+          test "$B" = "$SYNC_T0_ISO"
+          test "$SYNC_T0" = "$EXPECT_T0"
+          NOW=$(date -u +%s)
+          test "$NOW" -le $((SYNC_T0 + 300))
+          echo "T0_ASSERT_OK $SYNC_T0 $NOW"
+      - name: preflight
+        timeout-minutes: 5
+        run: python3 runner_goldmdiag_748074.py PREFLIGHT
+      - name: wait-1
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-2
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-3
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-4
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-5
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-6
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-7
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-8
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-9
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-10
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-11
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-12
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-13
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-14
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-15
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-16
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-17
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-18
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-19
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-20
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-21
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-22
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-23
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-24
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-25
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-26
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-27
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: wait-28
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_goldmdiag_748074.py WAIT
+      - name: fire
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 16
+        run: timeout 900 python3 runner_goldmdiag_748074.py FIRE
+      - name: sum
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 runner_goldmdiag_748074.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goldmdiag-all
+          path: out/
+          if-no-files-found: warn
