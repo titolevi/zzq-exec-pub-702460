@@ -1,1 +1,1 @@
-retfanprod2 stub (intent 747145) - do not edit
+retfanprod2 dead arm (intent 747145) - cleaned by 748155
