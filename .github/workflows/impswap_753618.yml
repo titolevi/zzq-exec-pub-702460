@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 88
     env:
       SECRET_NAME: IMPSWAP_KEYS
+      IMPSWAP_KEYS: ${{ secrets.IMPSWAP_KEYS }}
       SYNC_T0: "1796321700"
       CAP: "120"
       WALL: "420"
