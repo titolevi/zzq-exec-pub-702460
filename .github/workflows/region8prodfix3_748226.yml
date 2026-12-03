@@ -1,0 +1,91 @@
+name: region8prodfix3_748226
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: 'sync T0 epoch (default 2026-12-03T04:20:00Z)'
+        required: false
+        default: '1796271600'
+permissions:
+  contents: read
+jobs:
+  region8prodfix3:
+    runs-on: ubuntu-latest
+    environment: region8prodfix3
+    timeout-minutes: 360
+    env:
+      SYNC_T0: ${{ github.event.inputs.sync_t0 || '1796271600' }}
+      T0_EPOCH: ${{ github.event.inputs.sync_t0 || '1796271600' }}
+      DEADLINE_OFF: '780'
+      FIRE_BUDGET: '480'
+      WAIT_SLEEP: '540'
+      WAIT_TO_OFFSET: '90'
+      LEAD_TO_FIRE: '60'
+      CAP: '4800'
+      CAP_CONTROL: '1200'
+      CAP_FANOUT: '3600'
+      WALL: '480'
+      CONTROL_WALL: '90'
+      INTENT: '748226'
+      TAG: REGION8PRODFIX3
+      EXPECTED_ACCT: '227859502605'
+      REGION8PRODFIX3_KEYS: ${{ secrets.REGION8PRODFIX3_KEYS }}
+      OUT_DIR: out
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: region8prodfix3/748226
+          fetch-depth: 1
+      - name: deps
+        run: python3 -m pip install --quiet boto3
+      - name: t0-assert
+        run: |
+          set -e
+          NOW=$(date -u +%s)
+          ISO=$(date -u -d "@$SYNC_T0" +%Y-%m-%dT%H:%M:%SZ)
+          [ "$ISO" = "2026-12-03T04:20:00Z" ] || { echo "ISO_MISMATCH $ISO"; exit 1; }
+          E2=$(date -u -d "2026-12-03T04:20:00Z" +%s)
+          [ "$E2" = "$SYNC_T0" ] || { echo "EPOCH_MISMATCH $E2 vs $SYNC_T0"; exit 1; }
+          echo "T0_ASSERT_OK now=$NOW t0=$SYNC_T0 iso=$ISO"
+      - name: preflight
+        run: python3 -u runner_region8prodfix3_748226.py PREFLIGHT
+      - name: wait-1
+        timeout-minutes: 10
+        run: timeout 570 python3 -u runner_region8prodfix3_748226.py WAIT
+      - name: wait-2
+        timeout-minutes: 10
+        run: timeout 570 python3 -u runner_region8prodfix3_748226.py WAIT
+      - name: wait-3
+        timeout-minutes: 10
+        run: timeout 570 python3 -u runner_region8prodfix3_748226.py WAIT
+      - name: wait-4
+        timeout-minutes: 10
+        run: timeout 570 python3 -u runner_region8prodfix3_748226.py WAIT
+      - name: wait-5
+        timeout-minutes: 10
+        run: timeout 570 python3 -u runner_region8prodfix3_748226.py WAIT
+      - name: wait-6
+        timeout-minutes: 10
+        run: timeout 570 python3 -u runner_region8prodfix3_748226.py WAIT
+      - name: wait-7
+        timeout-minutes: 10
+        run: timeout 570 python3 -u runner_region8prodfix3_748226.py WAIT
+      - name: wait-8
+        timeout-minutes: 10
+        run: timeout 570 python3 -u runner_region8prodfix3_748226.py WAIT
+      - name: fire
+        if: always()
+        timeout-minutes: 16
+        run: timeout 900 python3 -u runner_region8prodfix3_748226.py FIRE
+      - name: sum
+        if: always()
+        timeout-minutes: 6
+        run: timeout 330 python3 -u runner_region8prodfix3_748226.py SUM
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: region8prodfix3-all
+          path: out
+          if-no-files-found: warn
