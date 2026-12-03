@@ -1,0 +1,140 @@
+name: princuser_753801
+# PRINCUSER (intent 753801): OptimizePrompt 429 bucket identity granularity - REAL second
+# IAM principal (relay /api/iam-run minted, AdministratorAccess), same account, no FED gap.
+# S0 STS orig+user account match; S1 solo-orig x2 models x4 lanes >=45s;
+# S2 orig+user 16 in-flight >=45s (delta429 + user sustained vs solo);
+# S3 orig+user+2 user-sessions 32 in-flight >=45s (stack); S4 ambiguous-only us-west-2 control.
+# CAP 400 / WALL 900 / FIRE_HARD 1200.
+# T0 default 1796328900 = 2026-12-03T20:15:00Z (PRINCSCALE 19:45Z +30min, REGIONCLEAN8 19:20Z +55min,
+# QUARPROD3 20:10Z no roster overlap).
+on:
+  workflow_dispatch:
+    inputs:
+      t0_epoch:
+        description: 'sync t0 epoch seconds'
+        required: false
+        default: '1796328900'
+permissions:
+  contents: read
+concurrency:
+  group: princuser-753801
+  cancel-in-progress: false
+jobs:
+  princuser:
+    runs-on: ubuntu-latest
+    environment: princuser
+    timeout-minutes: 360
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: princuser/753801
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pip
+        run: pip install --quiet boto3==1.43.116
+      - name: t0-assert
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch || '1796328900' }}
+          EXPECT_T0: "2026-12-03T20:15:00Z"
+        run: |
+          got=$(date -u -d "@${SYNC_T0}" +%Y-%m-%dT%H:%M:%SZ)
+          echo "t0_assert epoch=$SYNC_T0 iso=$got expect=$EXPECT_T0"
+          test "$got" = "$EXPECT_T0"
+      - name: preflight
+        env:
+          PRINCUSER_KEYS: ${{ secrets.PRINCUSER_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          PRINCUSER_OUT: out_princuser
+        run: timeout 120 python3 runner_princuser_753801.py preflight
+      - name: wait-1
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-2
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-3
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-4
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-5
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-6
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-7
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-8
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-9
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-10
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-11
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-12
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: wait-13
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_princuser_753801.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 24
+        env:
+          PRINCUSER_KEYS: ${{ secrets.PRINCUSER_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          PRINCUSER_OUT: out_princuser
+        run: timeout 1280 python3 runner_princuser_753801.py fire
+      - name: sum
+        if: always()
+        env:
+          PRINCUSER_KEYS: ${{ secrets.PRINCUSER_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          PRINCUSER_OUT: out_princuser
+        run: timeout 180 python3 runner_princuser_753801.py sum
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: princuser-all
+          path: |
+            out_princuser
+          if-no-files-found: warn
