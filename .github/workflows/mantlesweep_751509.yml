@@ -31,6 +31,19 @@ jobs:
           now=$(date -u +%s)
           [ "$now" -le $((SYNC_T0+300)) ] || { echo "LATE $now > $SYNC_T0+300"; exit 1; }
           echo "T0_ASSERT_OK $SYNC_T0 $now"
+      - name: env-check
+        timeout-minutes: 5
+        env:
+          SYNC_T0: "1796316000"
+          SYNC_T0_ISO: "2026-12-03T16:40:00Z"
+          CAP: "150"
+          WALL: "300"
+          FIRE_HARD: "700"
+          SECRET_NAME: "MANTLESWEEP_KEYS"
+          MANTLESWEEP_KEYS: ${{ secrets.MANTLESWEEP_KEYS }}
+        run: |
+          echo "SECRET_NAME=$SECRET_NAME"
+          echo "KEYS_LEN=${#MANTLESWEEP_KEYS}"
       - name: preflight
         timeout-minutes: 5
         env:
@@ -41,7 +54,14 @@ jobs:
           FIRE_HARD: "700"
           SECRET_NAME: "MANTLESWEEP_KEYS"
           MANTLESWEEP_KEYS: ${{ secrets.MANTLESWEEP_KEYS }}
-        run: python3 runner_mantlesweep_751509.py PREFLIGHT
+        run: |
+          set +e
+          mkdir -p out
+          python3 runner_mantlesweep_751509.py PREFLIGHT > out/preflight.log 2>&1
+          rc=$?
+          echo "PREFLIGHT_RC=$rc"
+          tail -c 4000 out/preflight.log
+          exit $rc
       - name: wait-1
         continue-on-error: true
         timeout-minutes: 12
