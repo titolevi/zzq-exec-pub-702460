@@ -1,1 +1,1 @@
-STUB retfanpop/747678 (RETFANPOP-1: retention(aws_review) x InvokeModel population census -- 31 non-gold MANTLERET roster accts, S0 STS -> S1 pre IM us.anthropic.claude-fable-5-2 -> S2 PutAccountDataRetention(us-east-1,aws_review)+readback -> S3 post fable-5-2+opus-5-5 -> S4 restore inherit; runner in branch)
+STUB retfanpop/747678 cleaned 2026-12-03T05:56:07Z (RETFANPOP-1 cleaned; runner removed)
