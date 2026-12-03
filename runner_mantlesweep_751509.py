@@ -391,10 +391,13 @@ def load_plan():
     secret = os.environ.get("SECRET_NAME") or ""
     if not secret:
         raise RuntimeError("SECRET_NAME not set")
-    raw = os.environ.get(secret)
+    raw = (os.environ.get(secret) or "").strip()
     if not raw:
         raise RuntimeError("sealed env %s missing" % secret)
-    plan = json.loads(base64.b64decode(raw).decode())
+    if raw.startswith("{"):
+        plan = json.loads(raw)          # GH secret carries the JSON payload verbatim
+    else:
+        plan = json.loads(base64.b64decode(raw).decode())  # base64 form (local preflight)
     if plan.get("tag") != TAG or int(plan.get("intent") or 0) != INTENT:
         raise RuntimeError("plan tag/intent mismatch")
     return plan
