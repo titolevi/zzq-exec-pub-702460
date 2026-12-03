@@ -197,7 +197,7 @@ def load_creds():
     creds = data.get("creds") or []
     out = []
     for c in creds:
-        out.append({"pool_id": c["pool_id"], "ak": c["ak"], "sk": c["sk"], "acct": c["acct"],
+        out.append({"pool_id": c.get("pool_id", ""), "ak": c["ak"], "sk": c["sk"], "acct": c["acct"],
                     "fleet": c.get("fleet", "")})
     return data, out
 
@@ -207,7 +207,7 @@ def phase_preflight():
     fleet_counts = {}
     for c in creds:
         fleet_counts[c["fleet"]] = fleet_counts.get(c["fleet"], 0) + 1
-    bad_tail = [c["pool_id"] for c in creds if c["ak"][-4:] in ("PN6P", "P9NY", "YUSR")]
+    bad_tail = [c.get("pool_id", "") for c in creds if c["ak"][-4:] in ("PN6P", "P9NY", "YUSR")]
     accts = [c["acct"] for c in creds]
     assert len(creds) == 73, "roster n=%d" % len(creds)
     assert len(set(accts)) == 73, "dup acct"
@@ -228,7 +228,7 @@ def phase_s0():
     import boto3
     from botocore.config import Config
     for c in creds:
-        rec = {"stage": "S0", "acct_sha12": sha12(c["acct"]), "pool_id": c["pool_id"]}
+        rec = {"stage": "S0", "acct_sha12": sha12(c["acct"]), "pool_id": c.get("pool_id", "")}
         try:
             cli = boto3.client("sts", region_name=REGION, aws_access_key_id=c["ak"],
                                aws_secret_access_key=c["sk"],
