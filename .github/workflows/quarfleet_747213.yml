@@ -10,6 +10,8 @@ jobs:
     environment: quarfleet
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: quarfleet/747213
       - name: deps
         continue-on-error: false
         timeout-minutes: 5
