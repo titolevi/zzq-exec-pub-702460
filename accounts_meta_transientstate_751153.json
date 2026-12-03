@@ -1,0 +1,81 @@
+{
+ "tag": "TRANSIENTSTATE",
+ "intent": 751153,
+ "created": "2026-12-03T11:06:06Z",
+ "note": "transient account-state probe; 3 flagged (2 verify + 1 invalid-payment) + 4 steady controls",
+ "n_flagged": 3,
+ "n_controls": 4,
+ "decoy_n": 0,
+ "accounts": [
+  {
+   "acct": "987510515496",
+   "acct_sha12": "464cd3598269",
+   "fleet": "opresid",
+   "pool_id": 512043311,
+   "ak_sha12": "f489f0518165",
+   "sk_sha12": "7851343de9da",
+   "role": "flagged_payment",
+   "family": "TRANSIENT_PAYMENT"
+  },
+  {
+   "acct": "348425779969",
+   "acct_sha12": "4f1d12604646",
+   "fleet": "opresid",
+   "pool_id": 512056453,
+   "ak_sha12": "b02579d69ca3",
+   "sk_sha12": "64d3f28afccf",
+   "role": "flagged_verify",
+   "family": "TRANSIENT_VERIFY"
+  },
+  {
+   "acct": "874632206287",
+   "acct_sha12": "031214beec68",
+   "fleet": "opresid",
+   "pool_id": 512056451,
+   "ak_sha12": "c5c9bd1859ce",
+   "sk_sha12": "69558b3cb11b",
+   "role": "flagged_verify",
+   "family": "TRANSIENT_VERIFY"
+  },
+  {
+   "acct": "085473404367",
+   "acct_sha12": "ea2e6ec9cc61",
+   "fleet": "opresid",
+   "pool_id": 256028,
+   "ak_sha12": "8ae6ac4868a7",
+   "sk_sha12": "be0e77f1b422",
+   "role": "control",
+   "family": "ONA"
+  },
+  {
+   "acct": "087448814821",
+   "acct_sha12": "b01ae2e9c718",
+   "fleet": "opresid",
+   "pool_id": 97604,
+   "ak_sha12": "eaf8b4e428ef",
+   "sk_sha12": "427ac77e42ce",
+   "role": "control",
+   "family": "ONA"
+  },
+  {
+   "acct": "239099876185",
+   "acct_sha12": "e94369747734",
+   "fleet": "opfleet4",
+   "pool_id": 95590,
+   "ak_sha12": "4a245dbf7178",
+   "sk_sha12": "25fba64dcb2b",
+   "role": "control",
+   "family": "ERR002"
+  },
+  {
+   "acct": "311141562791",
+   "acct_sha12": "1cdd60bf523d",
+   "fleet": "opfleet4",
+   "pool_id": 512063062,
+   "ak_sha12": "3f7612ced0aa",
+   "sk_sha12": "3268d8f428aa",
+   "role": "control",
+   "family": "GEO"
+  }
+ ]
+}

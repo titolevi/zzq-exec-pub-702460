@@ -1,0 +1,124 @@
+name: transientstate_751153
+on:
+  workflow_dispatch:
+    inputs:
+      sync_t0:
+        description: 'ISO T0 (asserted vs t0_epoch)'
+        required: false
+        default: '2026-12-03T12:50:00Z'
+      t0_epoch:
+        description: 'epoch of T0'
+        required: false
+        default: '1796302200'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: transientstate_751153
+  cancel-in-progress: false
+env:
+  SYNC_T0: ${{ github.event.inputs.sync_t0 || '2026-12-03T12:50:00Z' }}
+  T0_EPOCH: ${{ github.event.inputs.t0_epoch || '1796302200' }}
+  CAP: '80'
+  WALL: '180'
+  FIRE_BUDGET: '700'
+  INTENT: '751153'
+  TAG: TRANSIENTSTATE
+  TRANSIENTSTATE_KEYS: ${{ secrets.TRANSIENTSTATE_KEYS }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: transientstate
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: transientstate/751153
+      - name: deps
+        run: |
+          set -e
+          python3 -m pip -q install --disable-pip-version-check --target pylib --upgrade "boto3==1.44.18" "botocore==1.44.18" cryptography
+          echo "PYTHONPATH=$PWD/pylib" >> "$GITHUB_ENV"
+          PYTHONPATH="$PWD/pylib" python3 -c "import boto3,botocore;print('DEPS boto3',boto3.__version__,'botocore',botocore.__version__)"
+      - name: t0-assert
+        run: |
+          set -e
+          A=$(date -u -d "$SYNC_T0" +%s)
+          ISO_A=$(date -u -d "@$A" +%Y-%m-%dT%H:%M:%SZ)
+          ISO_B=$(date -u -d "@$T0_EPOCH" +%Y-%m-%dT%H:%M:%SZ)
+          echo "T0_ASSERT iso=$SYNC_T0 epoch_in=$T0_EPOCH epoch_calc=$A iso_a=$ISO_A iso_b=$ISO_B"
+          [ "$A" = "$T0_EPOCH" ] || { echo "T0 MISMATCH epoch"; exit 1; }
+          [ "$ISO_A" = "$ISO_B" ] || { echo "T0 MISMATCH iso_roundtrip"; exit 1; }
+          [ "$ISO_A" = "$SYNC_T0" ] || { echo "T0 MISMATCH iso_input"; exit 1; }
+      - name: preflight
+        run: python3 runner_transientstate_751153.py preflight
+      - name: wait-1
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-2
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-3
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-4
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-5
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-6
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-7
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-8
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-9
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-10
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-11
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-12
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-13
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: wait-14
+        timeout-minutes: 10
+        run: python3 runner_transientstate_751153.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 13
+        run: |
+          set -o pipefail
+          timeout 700 python3 runner_transientstate_751153.py fire 2>&1 | tail -n 300
+          rc=${PIPESTATUS[0]}
+          echo "FIRE_EXIT=$rc"
+          exit $rc
+        continue-on-error: true
+      - name: sum
+        if: always()
+        timeout-minutes: 6
+        run: |
+          set -o pipefail
+          timeout 300 python3 runner_transientstate_751153.py sum 2>&1 | tail -n 120
+          rc=${PIPESTATUS[0]}
+          echo "SUM_EXIT=$rc"
+          exit $rc
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transientstate-all
+          path: out
+          if-no-files-found: warn
+          retention-days: 5
