@@ -224,10 +224,20 @@ def s3_mantle(c, bearer, wait_prop=130):
                 if isinstance(it, dict) and it.get("id"):
                     ids.append(str(it["id"]))
     rec["models"] = {"http": st, "ids_n": len(ids),
+                     "ids": ids[:63],
                      "has_opus": any("opus-5-5" in x for x in ids),
                      "has_fable": any("fable" in x.lower() for x in ids),
                      "error": "" if st == 200 else (bd or b"").decode("utf-8", "replace")[:400]}
-    for model in ("claude-opus-5-5", "claude-fable-5-2"):
+    cand = []
+    for motif, extra in (("opus-5-5", ["claude-opus-5-5", "anthropic.claude-opus-5-5"]),
+                         ("fable", ["claude-fable-5-2", "anthropic.claude-fable-5-2"])):
+        seen = set()
+        pool = [x for x in ids if motif in x.lower()] + extra
+        for x in pool:
+            if x not in seen:
+                seen.add(x)
+                cand.append(x)
+    for model in cand[:6]:
         if not take():
             break
         t0 = time.time()
