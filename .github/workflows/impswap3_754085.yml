@@ -1,0 +1,56 @@
+name: impswap3_754085
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: impswap3-754085
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: impswap3
+    timeout-minutes: 88
+    env:
+      SECRET_NAME: IMPSWAP3_KEYS
+      IMPSWAP3_KEYS: ${{ secrets.IMPSWAP3_KEYS }}
+      SYNC_T0: "1796326800"
+      CAP: "120"
+      WALL: "600"
+      FIRE_HARD: "900"
+      S2_MAX: "180"
+      GATE_CHUNK: "60"
+      GATE_CAP: "600"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: impswap3/754085
+      - name: deps
+        run: python3 -m pip install -q boto3==1.43.116
+      - name: preflight
+        run: python3 runner_impswap3_754085.py PREFLIGHT
+      - name: gate-1
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_impswap3_754085.py GATE
+      - name: gate-2
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_impswap3_754085.py GATE
+      - name: gate-3
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 runner_impswap3_754085.py GATE
+      - name: fire
+        if: always()
+        timeout-minutes: 22
+        run: python3 runner_impswap3_754085.py FIRE
+      - name: sum
+        if: always()
+        run: python3 runner_impswap3_754085.py SUM
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impswap3-all
+          path: art/
+          if-no-files-found: warn
