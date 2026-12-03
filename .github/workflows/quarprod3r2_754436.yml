@@ -82,7 +82,7 @@ jobs:
           QUARPROD3R2_KEYS: ${{ secrets.QUARPROD3R2_KEYS }}
           SYNC_T0: ${{ github.event.inputs.t0_epoch }}
           OUT_DIR: out_quarprod3r2
-          CAP: "800"
+          CAP: "12000"
           WALL_S: "480"
           FIRE_HARD_S: "1100"
           LEVEL_WALL_S: "45"
