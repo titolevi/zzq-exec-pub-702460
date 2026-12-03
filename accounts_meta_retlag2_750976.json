@@ -1,0 +1,94 @@
+{
+ "tag": "RETLAG2",
+ "intent": 750976,
+ "created": "2026-12-03T10:29:54Z",
+ "gold": {
+  "acct": "227859502605",
+  "acct_sha12": "7784b4da8237"
+ },
+ "accounts": [
+  {
+   "acct": "227859502605",
+   "pool_id": 512055720,
+   "fleet": "gold",
+   "calls_20261101": null,
+   "ak_sha12": "7765b68f13d7",
+   "sk_sha12": "1c08b62b06d3",
+   "acct_sha12": "7784b4da8237",
+   "decoy": false
+  },
+  {
+   "acct": "008160794618",
+   "pool_id": 256044,
+   "fleet": "opresid",
+   "calls_20261101": null,
+   "ak_sha12": "3298b3c53aeb",
+   "sk_sha12": "141471f300f1",
+   "acct_sha12": "85bd4559be10",
+   "decoy": true
+  },
+  {
+   "acct": "008770255288",
+   "pool_id": 512043315,
+   "fleet": "opresid",
+   "calls_20261101": null,
+   "ak_sha12": "48996de4d1c3",
+   "sk_sha12": "49987f439e4c",
+   "acct_sha12": "8e926f92ef54",
+   "decoy": true
+  },
+  {
+   "acct": "078383102047",
+   "pool_id": 208009,
+   "fleet": "opresid",
+   "calls_20261101": null,
+   "ak_sha12": "ec5d997729a9",
+   "sk_sha12": "607f67e1973a",
+   "acct_sha12": "88d1a15ea637",
+   "decoy": false
+  },
+  {
+   "acct": "085246716687",
+   "pool_id": 512043314,
+   "fleet": "opresid",
+   "calls_20261101": null,
+   "ak_sha12": "df7fc9095b61",
+   "sk_sha12": "e5d166d2815b",
+   "acct_sha12": "73ddab5948d6",
+   "decoy": true
+  },
+  {
+   "acct": "190828287475",
+   "pool_id": 256124,
+   "fleet": "opfleet4",
+   "calls_20261101": null,
+   "ak_sha12": "7ed191aab559",
+   "sk_sha12": "14cd0ce729ad",
+   "acct_sha12": "62e53fed2b71",
+   "decoy": false
+  },
+  {
+   "acct": "207004411027",
+   "pool_id": 256126,
+   "fleet": "opfleet4",
+   "calls_20261101": null,
+   "ak_sha12": "f6c538bf90a4",
+   "sk_sha12": "5b9ce9e56474",
+   "acct_sha12": "d9b2278163f3",
+   "decoy": false
+  },
+  {
+   "acct": "269142115505",
+   "pool_id": 95420,
+   "fleet": "opfleet4",
+   "calls_20261101": null,
+   "ak_sha12": "bf9612aa11ce",
+   "sk_sha12": "bcac24ded98a",
+   "acct_sha12": "803b3cbb2bd4",
+   "decoy": false
+  }
+ ],
+ "decoy_n": 3,
+ "clean_n": 5,
+ "decoy_source": "data/tasks/454/i749972/decoy_sha12.txt"
+}
