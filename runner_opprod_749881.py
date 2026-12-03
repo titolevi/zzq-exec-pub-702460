@@ -780,8 +780,8 @@ def phase_preflight():
 
 
 def phase_wait():
-    creds, t0, data = load_creds()
-    target = t0 or SYNC_T0
+    # wait mode must not require the sealed payload: SYNC_T0 is the only input
+    target = SYNC_T0
     left = target - now()
     if left <= 0:
         print("WAIT skip left=%.0f" % left)
