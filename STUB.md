@@ -1,1 +1,1 @@
-STUB.md: opopus/748671 deploy stub (intent 748671)
+STUB opopus/748671 cleaned (intent 748671)
