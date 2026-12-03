@@ -1,0 +1,172 @@
+name: imcensus_752162
+# P00-IMCENSUS-1 (intent 752162): full-fleet IM (bedrock-runtime InvokeModel) census.
+# P00 hard criterion = InvokeModel 200 on opus-5-5 / fable-5-2. Prior arms all walked the OP
+# plane; the clean fleet has never been IM-censused (today IM 200 = 0 is a sample, not a census).
+# Population = 32 OPPROD effective-clean accounts (decoy 692479992215 + 4 bait_hit excluded)
+# + gold 227859502605 + gmas 887447710738 + B 528040164726 + C 779846825266 = 36 accts.
+# S0 STS per-account -> S1 bare IM x 2 models x us-east-1 single-shot zero-retry (~72 fires)
+# -> S2 any IM200 account 8-region x 2 expansion + same-moment OP control (GOLDSTACK3 axis)
+# -> S3 gold 8-region x 2 IM re-probe + gmas/B/C us-west-2/eu-west-1 supplement.
+# CAP 160 / WALL 180 / FIRE_HARD 600 / MAX_THREADS 24. Judge left to P00-IMCENSUS-COLLECT.
+# T0 default 1796313900 = 2026-12-03T16:05:00Z.
+on:
+  workflow_dispatch:
+    inputs:
+      t0_epoch:
+        description: 'sync t0 epoch seconds'
+        required: false
+        default: '1796313900'
+permissions:
+  contents: read
+concurrency:
+  group: imcensus-752162
+  cancel-in-progress: false
+jobs:
+  imcensus:
+    runs-on: ubuntu-latest
+    environment: imcensus
+    timeout-minutes: 360
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: imcensus/752162
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: pip
+        run: pip install --quiet boto3==1.43.116
+      - name: t0-assert
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch || '1796313900' }}
+          EXPECT_T0: "2026-12-03T16:05:00Z"
+        run: |
+          got=$(date -u -d "@${SYNC_T0}" +%Y-%m-%dT%H:%M:%SZ)
+          echo "t0_assert epoch=$SYNC_T0 iso=$got expect=$EXPECT_T0"
+          test "$got" = "$EXPECT_T0"
+      - name: preflight
+        env:
+          IMCENSUS_KEYS: ${{ secrets.IMCENSUS_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          T0_UTC: "2026-12-03T16:05:00Z"
+          OUT_DIR: out_imcensus
+        run: timeout 120 python3 runner_imcensus_752162.py preflight
+      - name: wait-1
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-2
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-3
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-4
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-5
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-6
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-7
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-8
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-9
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-10
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-11
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-12
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-13
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-14
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-15
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-16
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-17
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: wait-18
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+        run: timeout 570 python3 runner_imcensus_752162.py wait
+      - name: fire
+        if: always()
+        timeout-minutes: 15
+        env:
+          IMCENSUS_KEYS: ${{ secrets.IMCENSUS_KEYS }}
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_imcensus
+          CAP: "160"
+          WALL_S: "180"
+          S2_MAX_S: "120"
+          FIRE_HARD_S: "600"
+          MAX_THREADS: "24"
+        run: timeout 870 python3 runner_imcensus_752162.py fire
+      - name: sum
+        if: always()
+        env:
+          SYNC_T0: ${{ github.event.inputs.t0_epoch }}
+          OUT_DIR: out_imcensus
+        run: timeout 180 python3 runner_imcensus_752162.py sum
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: imcensus-all
+          path: |
+            out_imcensus
+          if-no-files-found: warn
