@@ -6,6 +6,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    environment: impswap
     timeout-minutes: 88
     env:
       SECRET_NAME: IMPSWAP_KEYS
