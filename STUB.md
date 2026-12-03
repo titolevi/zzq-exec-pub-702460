@@ -1,0 +1,1 @@
+GOLDSTACK3 stub
