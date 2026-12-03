@@ -1,1 +1,1 @@
-STUB.md: newpop/748694 deploy stub (intent 748694)
+STUB newpop/748694 cleaned (intent 750085)
