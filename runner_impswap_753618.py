@@ -14,7 +14,7 @@ MODEL_FABLE = "anthropic.claude-fable-5-2"
 PROMPT = "What is 17*23? Reply with just the number."
 MAXTOK = 32
 WAIT_CHUNK = int(os.environ.get("WAIT_CHUNK", "540"))
-CAP = int(os.environ.get("CAP", "120"))
+CAP = int(os.environ.get("CAP", "150"))
 WALL = int(os.environ.get("WALL", "420"))
 FIRE_HARD = int(os.environ.get("FIRE_HARD", "420"))
 S2_MAX = int(os.environ.get("S2_MAX", "180"))
@@ -369,10 +369,15 @@ def fire():
             e["start"] = async_start(c["ak"], c["sk"], bucket)
             e["job"] = {"jobArn": e["start"].get("jobArn")} if e["start"].get("ok") else None
             s2[c["acct"]] = {"c": c, "e": e}
+            try:
+                res["s2_tmp"] = [v["e"] for v in s2.values()]
+                json.dump(res, open(os.path.join(ART, "results_partial.json"), "w"), ensure_ascii=False, indent=1)
+            except Exception:
+                pass
         # poll loop
         rounds = 0
-        pending = [a for a, x in s2.items() if x["e"].get("job", {}) and x["e"]["job"].get("jobArn")]
-        while pending and rounds < 10 and time.time() < _b["deadline"]:
+        pending = [a for a, x in s2.items() if (x["e"].get("job") or {}).get("jobArn")]
+        while pending and rounds < 8 and time.time() < _b["deadline"]:
             rounds += 1
             for a in list(pending):
                 x = s2[a]
@@ -380,14 +385,32 @@ def fire():
                 if x["e"]["job"].get("status") in ("Completed", "Failed"):
                     pending.remove(a)
             if pending:
-                time.sleep(18)
+                time.sleep(20)
         for a, x in s2.items():
             e = x["e"]
-            if e.get("job", {}).get("jobArn") and e["job"].get("status") == "Completed" and e["job"].get("out_uri"):
+            if (e.get("job") or {}).get("jobArn") and (e.get("job") or {}).get("status") == "Completed" and (e.get("job") or {}).get("out_uri"):
                 e["output"] = s3_read_output(x["c"]["ak"], x["c"]["sk"], e["job"]["out_uri"])
             if e.get("create", {}).get("ok"):
                 e["cleanup"] = s3_cleanup(x["c"]["ak"], x["c"]["sk"], e["bucket"])
             res["s2"].append(e)
+        # end-of-arm bucket sweep: remove any impswap-* buckets (incl. crashed-run leftovers, lifecycle is only fallback)
+        res["sweep"] = []
+        for c in cands:
+            if _b["deadline"] and time.time() > _b["deadline"]:
+                break
+            try:
+                take(1, "s3:list_buckets")
+                s3 = client("s3", REGION, c["ak"], c["sk"])
+                r = s3.list_buckets()
+                names = [b["Name"] for b in (r.get("Buckets") or []) if b["Name"].startswith("impswap-")]
+            except Exception as e:
+                code, msg = err_code(e)
+                res["sweep"].append({"acct": c["acct"], "list_err": classify_err(code, msg)})
+                continue
+            done = []
+            for nm in names[:3]:
+                done.append({"bucket": nm, "cleanup": s3_cleanup(c["ak"], c["sk"], nm)})
+            res["sweep"].append({"acct": c["acct"], "found": names[:8], "done": done})
         res["steps"].append("s2_done rounds=%d" % rounds)
         json.dump(res, open(os.path.join(ART, "results_partial.json"), "w"), ensure_ascii=False, indent=1)
 
