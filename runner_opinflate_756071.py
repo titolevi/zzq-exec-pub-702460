@@ -225,9 +225,21 @@ def phase_preflight():
     return 0
 
 
+def _target_ts():
+    return datetime.strptime(T0_UTC, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+
+
 def phase_wait(seconds):
-    time.sleep(max(0, int(seconds)))
-    print("WAIT_DONE %s" % iso(), flush=True)
+    """Sleep <= requested seconds but never overshoot T0 (the +2 buffer waits
+    collapse to 0, then fire handles the final remainder precisely)."""
+    s = max(0, int(seconds))
+    rem = _target_ts() - now()
+    if rem > 0:
+        s = min(s, max(1, int(rem) - 3))
+    else:
+        s = 0
+    time.sleep(s)
+    print("WAIT_DONE %s slept=%ds rem=%ds" % (iso(), s, int(_target_ts() - now())), flush=True)
     return 0
 
 
@@ -260,7 +272,7 @@ def phase_fire():
         print("WAITING_FOR_T0 %s" % T0_UTC, flush=True)
         while now() < target - 1:
             time.sleep(min(30, max(1, target - now())))
-    deadline = min(now() + FIRE_HARD, target + FIRE_HARD)
+    deadline = now() + FIRE_HARD
 
     # S0: STS identity
     for a in accts:
