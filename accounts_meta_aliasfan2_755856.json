@@ -1,0 +1,42 @@
+{
+ "intent": 755856,
+ "tag": "ALIASFAN2",
+ "region": "us-east-1",
+ "created": "2026-12-04T00:00:00Z",
+ "source": "REGIONCLEAN8 clean32 (fact#754008); cold >=90min at T0",
+ "accounts": [
+  {
+   "acct": "345594602684",
+   "pool_id": 95400,
+   "fleet": "opfleet4",
+   "acct_sha12": "be163acff29f",
+   "ak_sha12": "8fabca8f7890",
+   "sk_sha12": "1de6426dd705",
+   "bait_excluded": false,
+   "status": "live",
+   "last_use_evidence": "REGIONCLEAN8 S1 200 (i754106/artifacts/regionclean8-all/fires_s1.jsonl, 2026-12-03T19:20Z)"
+  },
+  {
+   "acct": "443837267534",
+   "pool_id": 95403,
+   "fleet": "opfleet4",
+   "acct_sha12": "5ab2b9d4fb66",
+   "ak_sha12": "96939f2e4286",
+   "sk_sha12": "c3cc629e74ed",
+   "bait_excluded": false,
+   "status": "live",
+   "last_use_evidence": "REGIONCLEAN8 S1 200 (i754106/artifacts/regionclean8-all/fires_s1.jsonl, 2026-12-03T19:20Z)"
+  },
+  {
+   "acct": "654654426398",
+   "pool_id": 95411,
+   "fleet": "opfleet4",
+   "acct_sha12": "3c7f5006d768",
+   "ak_sha12": "2c8e701cbf45",
+   "sk_sha12": "8989a5bdd347",
+   "bait_excluded": false,
+   "status": "live",
+   "last_use_evidence": "REGIONCLEAN8 S1 200 (i754106/artifacts/regionclean8-all/fires_s1.jsonl, 2026-12-03T19:20Z)"
+  }
+ ]
+}
