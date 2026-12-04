@@ -47,6 +47,17 @@ S3_A_OFF = [i * LANE_GAP for i in range(S3_SHOTS)]                       # 0..24
 S3_B_OFF = [S3_A_OFF[-1] + AB_GAP + i * LANE_GAP for i in range(S3_SHOTS)]  # 330..570
 S3_SPAN = S3_B_OFF[-1]                                                    # 570
 
+
+def s3_plan(order):
+    """Return [(offset_seconds, arm), ...] for a lane.
+
+    First arm occupies block-1 offsets (0..240), second arm block-2 (330..570).
+    B_first must use block-1 for B (not the A offsets) — the A/B switch stays >=90s.
+    """
+    assert order in ('A_first', 'B_first'), order
+    first, second = ('A', 'B') if order == 'A_first' else ('B', 'A')
+    return [(off, first) for off in S3_A_OFF] + [(off, second) for off in S3_B_OFF]
+
 _LOCK = threading.Lock()
 _CAP_N = [0]
 _FIRE_T0 = [None]
@@ -410,13 +421,7 @@ def phase_s3(creds):
         order = 'A_first' if idx % 2 == 0 else 'B_first'
         a_start = _FIRE_T0[0] + 0  # offsets are relative to lane start below
         lane_t0 = time.time()
-        plan = []
-        if order == 'A_first':
-            plan += [(off, 'A') for off in S3_A_OFF]
-            plan += [(off, 'B') for off in S3_B_OFF]
-        else:
-            plan += [(off, 'B') for off in S3_B_OFF]
-            plan += [(off, 'A') for off in S3_A_OFF]
+        plan = s3_plan(order)
         for off, arm in plan:
             wait_until(lane_t0 + off)
             if fire_elapsed() > FIRE_HARD - 5:
@@ -617,6 +622,17 @@ def selftest():
     chk('sched_S3_B_gap', all(S3_B_OFF[i + 1] - S3_B_OFF[i] >= 60 for i in range(len(S3_B_OFF) - 1)), S3_B_OFF)
     chk('sched_S3_AB_gap', S3_B_OFF[0] - S3_A_OFF[-1] >= AB_GAP, (S3_A_OFF[-1], S3_B_OFF[0]))
     chk('sched_S3_span', S3_SPAN <= WALL, S3_SPAN)
+    for order in ('A_first', 'B_first'):
+        plan = s3_plan(order)
+        arms = [a for _, a in plan]
+        first, second = ('A', 'B') if order == 'A_first' else ('B', 'A')
+        chk('sched_plan_%s_arms' % order, arms == [first] * 5 + [second] * 5, arms)
+        offs_first = [o for o, a in plan if a == first]
+        offs_second = [o for o, a in plan if a == second]
+        chk('sched_plan_%s_first_offsets' % order, offs_first == S3_A_OFF, offs_first)
+        chk('sched_plan_%s_second_offsets' % order, offs_second == S3_B_OFF, offs_second)
+        chk('sched_plan_%s_switch90' % order, min(offs_second) - max(offs_first) >= AB_GAP,
+            (max(offs_first), min(offs_second)))
     chk('sched_SILENCE_429', SILENCE_429 >= 300, SILENCE_429)
     chk('sched_S2_gap', all(i * LANE_GAP - (i - 1) * LANE_GAP >= 60 for i in range(1, S2_SHOTS)), S2_SHOTS)
     # four-form construction
