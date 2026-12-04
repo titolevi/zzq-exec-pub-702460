@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: opscale-756070
+  group: opscale-756070-r2
   cancel-in-progress: false
 jobs:
   opscale:
